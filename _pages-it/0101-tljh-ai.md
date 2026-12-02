@@ -78,7 +78,53 @@ Dotaz napište do pole *Ask Jupyternaut* dole v panelu. Užitečné příkazy:
 * `@file:<cesta>`: přiloží k dotazu obsah souboru,
 * `/help`: nápověda, `/clear`: vymaže chat.
 
-### 4. Magie `%%ai` v zápisníku
+### 4. Inline doplňování kódu
+
+Jupyternaut umí při psaní v buňce navrhovat, jak kód pokračuje. Návrh se zobrazí
+šedě kurzívou přímo v buňce a stačí ho přijmout klávesou. Funguje v Pythonu i v R.
+
+**Nastavení (stačí jednou):**
+
+1. Otevřete nastavení Jupyternauta (ozubené kolo v panelu chatu, viz bod 2).
+   V části *Inline completions model* vyberte model, např.
+   `Gemini :: gemini-2.5-flash`, a uložte tlačítkem *Save Changes*. Použije se
+   stejný `GOOGLE_API_KEY` jako pro chat.
+
+   ![](../images/TLJH/inline_nastaveni.png)
+
+2. Dole na stránce ve stavovém řádku klikněte na oranžovou ikonu Jupyternauta
+   a zaškrtněte *Enable completions by Jupyternaut*.
+
+   ![](../images/TLJH/inline_zapnuti.png)
+
+**Ovládání.** Při psaní se po chvíli objeví šedý návrh. Klávesou `Tab` ho
+přijmete, `Alt+[` a `Alt+]` přepínají mezi více návrhy (pokud jich je víc).
+Pokud budete psát dál, návrh se zahodí nebo upraví.
+
+![](../images/TLJH/inline_python_navrh.png)
+
+Po přijetí návrhu a spuštění buňky dostanete výsledek:
+
+![](../images/TLJH/inline_python_vysledek.png)
+
+**Tip: napište komentář.** Do prázdné buňky napište komentář, co chcete udělat
+(např. `# Vykresleni funkce sinus`), a inline doplňování ukáže návrh, jak kód
+dokončit. Čím konkrétnější komentář, tím lepší návrh. Obecný komentář
+`# Vykresleni dat` dá v R jen obecnou šablonu s vymyšlenými sloupci `x_col`
+a `y_col`:
+
+![](../images/TLJH/inline_r_navrh.png)
+
+Pokud v komentáři uvedete názvy proměnných a sloupců (které jste si předtím
+vypsali např. příkazem `names(data)`), dostanete rovnou funkční kód:
+
+![](../images/TLJH/inline_r_vysledek.png)
+
+Navržený kód vždy zkontrolujte. Každý návrh je dotaz na API a čerpá denní limit
+bezplatné úrovně. Pokud vás doplňování ruší, stejným menu ve stavovém řádku ho
+vypnete.
+
+### 5. Magie `%%ai` v zápisníku
 
 AI je možné volat i přímo ze zápisníku pomocí magie `%%ai`
 (viz [dokumentace](https://jupyter-ai.readthedocs.io/en/latest/users/index.html#the-ai-and-ai-magic-commands)).
