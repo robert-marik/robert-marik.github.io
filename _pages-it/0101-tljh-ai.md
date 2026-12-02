@@ -6,10 +6,7 @@ layout: post
 permalink: tljh-ai
 ---
 
-> **⚠️ Upozornění:** Tento dokument byl vygenerován umělou inteligencí a může obsahovat chyby. Použití uvedených postupů je na vlastní nebezpečí.
-{: .block-danger }
-
-Doplněk ke stránce [The Littlest JupyterHub](../tljh): jak na serveru TLJH
+Toto je doplněk ke stránce [The Littlest JupyterHub](../tljh): jak na serveru TLJH
 zprovoznit a používat AI asistenta.
 
 Na serveru je nainstalováno rozšíření [Jupyter AI](https://jupyter-ai.readthedocs.io/).
@@ -21,7 +18,7 @@ vlastní API klíč.
 
 ## User
 
-Na obrázcích je červeně zarámováno, kam se má kliknout nebo co vyplnit.
+Na obrázcích je červeně zarámováno, kam se má kliknout nebo co vyplnit. V zásadě si musíte jen zkopírovat svůj API klíč z Google AI Studia a vložit ho do Jupyternauta. Pak už můžete psát dotazy do chatu nebo přímo do zápisníku. Výhodou oproti klasickému chatGPT je, že asistent běží přímo na serveru a má přístup k zápisníku a souborům, takže se dá ptát na konkrétní kód nebo data.
 
 ### 1. Získání API klíče v Google AI Studiu
 
@@ -161,3 +158,6 @@ sudo -E pip install jupyter-ai langchain-google-genai
 Uživatelé pak musí restartovat svůj server (*File → Hub Control Panel → Stop My
 Server* a znovu spustit). API klíč si každý vloží sám v nastavení Jupyternauta,
 takže na serveru se žádný klíč neukládá.
+
+
+> **⚠️ Poznámka:** Tento dokument byl vygenerován umělou inteligencí. Příkazy a postupy byly následně zkontrolovány a ověřeny. 
