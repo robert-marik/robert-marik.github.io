@@ -170,6 +170,28 @@ Ukázka pracuje se souborem `rys.xls` s počty rysů a zajíců v letech 1900–
 
     ![](../images/TLJH/chatbook_prepnuti.png)
 
+#### Tipy a triky
+
+**Krátký kód bez zbytečností.** AI má sklon psát kód složitější, než je
+potřeba: přidává funkce, kontroly a parametry, o které jste nežádali. Pomůže
+připsat na konec pokynu „Buď KISS a YAGNI.“ (*Keep It Simple, Stupid* a *You
+Aren't Gonna Need It*, tedy „dělej to jednoduše“ a „nepiš nic, co nebude
+potřeba“). Výsledkem je krátký kód, který se dobře čte.
+
+![](../images/TLJH/chatbook_kiss.png)
+
+**Text místo kódu.** Chatbook vždy generuje kód, i když chcete jen komentář
+nebo vysvětlení. Napište proto výslovně „Napiš mi v Markdownu…“. AI vytvoří
+kód, který text vypíše jako Markdown (v Pythonu přes
+`IPython.display.Markdown`, v R přes `IRdisplay::display_markdown`).
+
+![](../images/TLJH/chatbook_markdown_kod.png)
+
+Po spuštění se pod pokynem objeví naformátovaný text včetně nadpisů, odrážek
+a vzorců.
+
+![](../images/TLJH/chatbook_markdown.png)
+
 ### 5. AI pomocník v obyčejném zápisníku
 
 AI můžete používat i v běžném zápisníku v Pythonu nebo R. Kód tam píšete vy
