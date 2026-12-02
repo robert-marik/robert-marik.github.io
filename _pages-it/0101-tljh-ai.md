@@ -9,16 +9,29 @@ permalink: tljh-ai
 Toto je doplněk ke stránce [The Littlest JupyterHub](../tljh): jak na serveru TLJH
 zprovoznit a používat AI asistenta.
 
-Na serveru je nainstalováno rozšíření [Jupyter AI](https://jupyter-ai.readthedocs.io/).
-Přidává do JupyterLabu chatovacího asistenta Jupyternauta. Ten umí odpovídat na dotazy,
-vysvětlovat a opravovat kód a vložit vygenerovaný kód přímo do zápisníku. Jako
-jazykový model se používá Gemini od Googlu, který má pro běžné používání
+Na serveru je nainstalováno rozšíření
+[Notebook Intelligence](https://github.com/plmbr/notebook-intelligence) (NBI).
+Přidává do JupyterLabu tři věci:
+
+* **chat** v levém panelu, kde se můžete ptát na kód, nechat si ho vysvětlit
+  nebo opravit,
+* **AI pomocníka přímo v zápisníku**: do buňky napíšete česky, co chcete, a AI
+  vám do ní vygeneruje kód v Pythonu nebo R,
+* **Chatbook**, zápisník, ve kterém se všechno řídí přirozeným jazykem. Píšete
+  jen pokyny typu „načti data“, „vykresli graf“, AI k nim vytvoří a spustí kód.
+  Nakonec si celý postup necháte převést na obyčejný zápisník v Pythonu nebo R.
+
+Jako jazykový model se používá Gemini od Googlu, který má pro běžné používání
 bezplatnou úroveň (*free tier*). Model je na serveru přednastavený, každý
 uživatel si jen vytvoří a vloží vlastní API klíč.
 
 ## User
 
-Na obrázcích je červeně zarámováno, kam se má kliknout nebo co vyplnit. V zásadě si musíte jen zkopírovat svůj API klíč z Google AI Studia a vložit ho do nastavení Jupyternauta. Pak už můžete psát dotazy do chatu. Výhodou oproti klasickému chatGPT je, že asistent běží přímo na serveru a má přístup k zápisníku a souborům, takže se dá ptát na konkrétní kód nebo data.
+Na obrázcích je červeně zarámováno, kam se má kliknout, co vyplnit nebo čeho
+si všimnout. Nejdřív si zkopírujete svůj API klíč z Google AI Studia a vložíte
+ho do nastavení Notebook Intelligence. To stačí udělat jednou. Výhodou oproti
+klasickému ChatGPT je, že asistent běží přímo na serveru a vidí váš zápisník
+a soubory, takže se dá ptát na konkrétní kód nebo data a kód se rovnou spouští.
 
 Pro přihlášení ke službám Google můžete použít svůj běžný účet Google nebo univerzitní email.
 
@@ -49,92 +62,187 @@ počet dotazů za minutu a za den.
 do sdílených souborů. Pokud unikne, v AI Studiu ho smažte (tři tečky v řádku
 klíče) a vytvořte nový.
 
-### 2. Vložení klíče do JupyterLabu
+### 2. Vložení klíče do Notebook Intelligence
 
-1. V levém panelu JupyterLabu klikněte na ikonu chatu (dvě bubliny, úplně dole).
-   Otevře se panel chatu. Klikněte na *New chat*.
+1. V levém svislém panelu JupyterLabu klikněte na ikonu s hvězdičkami (úplně
+   dole). Otevře se panel *Notebook Intelligence* s chatem.
+2. V záhlaví panelu klikněte na ozubené kolo. Otevře se záložka *NBI Settings*,
+   část *General*.
+3. Do pole *API key* vložte zkopírovaný klíč (na obrázku je místo klíče jen
+   ukázkový text).
 
-   ![](../images/TLJH/chat_novy.png)
+   ![](../images/TLJH/nbi_klic.png)
 
-2. Otevře se nový chat. Dole pod polem pro zprávu klikněte na modré ozubené kolo
-   vedle jména *Jupyternaut*.
+Ostatní pole nechte, jak jsou. Poskytovatel (*OpenAI Compatible*), model
+(`gemini-3.1-flash-lite`) a adresa (*Base URL*) jsou přednastavené. Nahoře
+v části *Chat model provider* a *Model list* by mělo svítit zelené *OK*.
+Tlačítko pro uložení tu není, změna platí hned. Záložku s nastavením pak
+můžete zavřít.
 
-   ![](../images/TLJH/chat_prazdny.png)
+Klíč se uloží jako prostý text do souboru `~/.jupyter/nbi/config.json` ve vašem
+domovském adresáři. Soubor nemažte, nikomu ho neposílejte a nekopírujte ho do
+sdílených složek.
 
-3. V pravé části se otevře záložka *Jupyternaut settings*. Sjeďte dolů do části
-   *Secrets and API keys* a klikněte na *Add secret*.
+### 3. Chat
 
-   ![](../images/TLJH/secrets.png)
+Chat je v levém panelu *Notebook Intelligence* (viz obrázek výše). Dotaz
+napište do pole *Ask Notebook Intelligence…* a odešlete klávesou `Enter` nebo
+modrou šipkou. Asistent vidí otevřený zápisník, takže se můžete ptát třeba
+„Co dělá druhá buňka?“ nebo „Proč mi to hlásí chybu?“. Příkazem `/clear`
+začnete novou konverzaci.
 
-4. Do pole *Secret name* napište `GEMINI_API_KEY`, do pole *Secret value* vložte
-   zkopírovaný klíč a potvrďte zelenou fajfkou.
+Pod výstupem každé spuštěné buňky se po najetí myší objeví tlačítka *Explain*
+(vysvětli výstup) a *Ask* (zeptej se na výstup). U buňky, která skončila
+chybou, je navíc *Troubleshoot*. Výstup se tím pošle do chatu a AI ho vysvětlí
+nebo navrhne opravu.
 
-   ![](../images/TLJH/secret_pridat.png)
+### 4. Chatbook: analýza dat přirozeným jazykem
 
-5. Objeví se hláška *Secret added successfully* a klíč `GEMINI_API_KEY` v seznamu.
-   Ikonou tužky ho můžete později změnit, ikonou koše smazat.
+Chatbook je zápisník, do jehož buněk nepíšete kód, ale pokyny v přirozeném
+jazyce. AI k nim vygeneruje kód, spustí ho a pod buňku vypíše výsledek. Hodí se
+na rychlé prozkoumání dat, i když programovací jazyk zatím moc neznáte.
+Ukázka pracuje se souborem `rys.xls` s počty rysů a zajíců v letech 1900–1920.
 
-   ![](../images/TLJH/secret_ulozen.png)
+1. Nahrajte datový soubor do složky a v Launcheru (modré tlačítko `+`)
+   klikněte v části *Notebook* na dlaždici *Chatbook*.
 
-Záložku s nastavením pak můžete zavřít. Model vybírat nemusíte, je přednastavený.
-Nastavení stačí udělat jednou.
+   ![](../images/TLJH/nbi_launcher.png)
 
-Klíč se uloží do souboru `.env` ve vašem domovském adresáři. Soubor nemažte,
-nikomu ho neposílejte a nekopírujte ho do sdílených složek.
+2. Do buněk pište pokyny a spouštějte je jako obvykle (`Shift+Enter`).
+   Všimněte si štítku *NL* (*natural language*) vpravo u buňky: buňka obsahuje
+   pokyn, ne kód. Vpravo nahoře je místo jména jazyka napsáno *Chatbook*.
+   Pod pokynem se rovnou objeví výsledek. Při prvním použití knihovny si
+   Chatbook může sám doinstalovat chybějící balík. Růžově podbarvené varování
+   (*Warning*) není chyba, výpočet proběhl.
 
-### 3. Použití
+   ![](../images/TLJH/chatbook_python.png)
 
-1. Otevřete nebo vytvořte zápisník. Chat zůstane v levém panelu vedle něj.
+3. Kód se standardně generuje v Pythonu. Pokud chcete pracovat v R, otevřete
+   nastavení (ozubené kolo v panelu Notebook Intelligence), záložku *Chatbook*,
+   a v poli *Execution kernel* vyberte *R*. Pak restartujte kernel otevřeného
+   Chatbooku (*Kernel → Restart Kernel*). Ve stejné záložce je volba
+   *Always confirm*: AI vám vygenerovaný kód před spuštěním vždy ukáže. Tuto
+   volbu doporučuji ponechat.
 
-   ![](../images/TLJH/chat_zapisnik.png)
+   ![](../images/TLJH/nbi_chatbook_nastaveni.png)
 
-2. Dotaz napište do pole *Type a chat message…* a odešlete klávesou `Enter`
-   nebo modrou šipkou. Znakem `@` můžete někoho zmínit, sponkou přiložit
-   k dotazu soubor.
+4. Napište pokyn, například „Načti data ze souboru rys.xls a vypiš základní
+   informace o těchto datech.“, a spusťte buňku.
 
-   ![](../images/TLJH/chat_dotaz.png)
+   ![](../images/TLJH/chatbook_dotaz.png)
 
-3. Jupyternaut odpoví v chatu. Pod každým blokem kódu jsou tlačítka: vložit kód
-   jako novou buňku nad nebo pod aktivní buňku, nahradit obsah aktivní buňky
-   (*Replace selection (active cell)*) a zkopírovat do schránky.
+5. AI pod pokynem zobrazí navržený kód (zde v R) a čeká na potvrzení.
+   Prohlédněte si ho a klikněte na *Run*. Tlačítkem *Don't run* návrh
+   zahodíte a pokyn můžete přeformulovat.
 
-   ![](../images/TLJH/chat_odpoved.png)
+   ![](../images/TLJH/chatbook_potvrzeni.png)
 
-4. Klikněte do buňky v zápisníku, kam chcete kód vložit, a použijte tlačítko
-   *Replace selection (active cell)*. Kód se objeví v buňce.
+6. Pod buňkou se objeví výsledek: struktura dat a základní statistiky.
+   Tlačítky *Explain* a *Ask* vpravo nad výstupem si ho můžete nechat
+   vysvětlit v chatu.
 
-   ![](../images/TLJH/chat_vlozit.png)
+   ![](../images/TLJH/chatbook_vystup.png)
 
-5. Buňku spusťte jako obvykle (`Shift+Enter`).
+7. Pokračujte dalšími pokyny. Chatbook si pamatuje, co se stalo v předchozích
+   buňkách, takže stačí napsat „Vykresli data. Na vodorovné ose budou roky
+   (sloupec Year). Každá z populací bude mít samostatný graf.“
 
-   ![](../images/TLJH/chat_vysledek.png)
+   ![](../images/TLJH/chatbook_graf.png)
+
+8. Výsledek můžete postupně upravovat dalšími pokyny, například „Udělej graf
+   širší.“
+
+   ![](../images/TLJH/chatbook_upravit.png)
+
+9. Kód, který AI k pokynu vytvořila, je normálně skrytý. Zobrazíte ho příkazem
+   *Show generated code* (paleta příkazů `Ctrl+Shift+C`, napište „generated“).
+
+   ![](../images/TLJH/chatbook_kod.png)
+
+10. Buňku přepnete mezi pokynem a kódem kliknutím na její štítek *NL* nebo
+    zkratkou `Ctrl+J`. Celý zápisník přepnete tlačítkem se dvěma šipkami
+    v nástrojové liště nebo zkratkou `Ctrl+Shift+J`. Z pokynů se stanou buňky
+    s kódem (štítek *Cd*), které můžete dál ručně upravovat. Tlačítko vedle
+    (*Export as code notebook*) uloží vedle Chatbooku obyčejný zápisník
+    v Pythonu nebo R, například `analyza.ipynb` → `analyza-python.ipynb`.
+    Původní Chatbook zůstane beze změny. Tento zápisník pak můžete odevzdat
+    nebo spouštět bez AI.
+
+    ![](../images/TLJH/chatbook_prepnuti.png)
+
+### 5. AI pomocník v obyčejném zápisníku
+
+AI můžete používat i v běžném zápisníku v Pythonu nebo R. Kód tam píšete vy
+a AI vám pomůže s jednotlivými buňkami.
+
+1. Otevřete nebo vytvořte zápisník (zde v R, viz vpravo nahoře). Klikněte do
+   buňky a v jejím nástrojovém panelu klikněte na ikonu s hvězdičkami, nebo
+   stiskněte `Ctrl+G`.
+
+   ![](../images/TLJH/nbi_zapisnik.png)
+
+2. Objeví se pole s barevným okrajem. Napište do něj, co má kód dělat, a
+   odešlete klávesou `Enter`. Pokud AI ukáže návrh jen jako náhled, přijmete
+   ho klávesami `Ctrl+Enter`. Klávesou `Esc` pole zavřete a buňka zůstane beze
+   změny.
+
+   ![](../images/TLJH/nbi_generuj.png)
+
+3. V buňce je teď kód místo zadání. Zkontrolujte ho a spusťte jako obvykle
+   (`Shift+Enter`). Kód můžete samozřejmě dál ručně upravit.
+
+   ![](../images/TLJH/nbi_generovano.png)
+
+4. Stejně postupujte v dalších buňkách. Na obrázku už proběhla buňka se
+   zadáním „Napiš základní informace o datech.“, nahoře je vidět její výstup.
+   AI zná proměnné z předchozích buněk (tady tabulku `data`), takže stačí
+   napsat „Vykresli data jako časovou řadu. Oba grafy v jednom obrázku.“
+
+   ![](../images/TLJH/nbi_generuj2.png)
+
+5. Výsledkem je obyčejná buňka s kódem a jejím výstupem. Pokud výstupu nebo
+   chybě nerozumíte, použijte tlačítka *Explain* a *Ask* nad výstupem.
+
+   ![](../images/TLJH/nbi_graf.png)
 
 Navržený kód vždy zkontrolujte. Každý dotaz čerpá denní limit bezplatné úrovně.
 
-### 4. Když AI neodpovídá
+### 6. Když AI neodpovídá
 
 Pokud místo odpovědi dostanete chybu s kódem `503` a textem *This model is
 currently experiencing high demand*, nejde o chybu serveru ani vašeho klíče.
 Model Gemini je u Googlu momentálně přetížený. Počkejte chvíli a dotaz pošlete
 znovu.
 
-![](../images/TLJH/chat_chyba503.png)
-
-Pokud chyba zmiňuje neplatný klíč (*API key not valid*), zkontrolujte v nastavení
-Jupyternauta, že je klíč vložený celý a pod názvem přesně `GEMINI_API_KEY`.
-Při překročení limitu bezplatné úrovně (chyba `429`) je potřeba počkat do dalšího
-dne.
+Pokud chyba zmiňuje neplatný klíč (*API key not valid*), zkontrolujte v *NBI
+Settings → General*, že je v poli *API key* vložený celý klíč bez mezer navíc.
+Při překročení limitu bezplatné úrovně (chyba `429`) je potřeba počkat do
+dalšího dne.
 
 ## Admin
 
-### Instalace Jupyter AI
+### Instalace Notebook Intelligence
 
-TODO: doplnit příkaz pro instalaci Jupyter AI v3 a přednastavení modelu Gemini.
+```bash
+sudo -E pip install notebook-intelligence
+```
+
+Společné výchozí nastavení pro všechny uživatele (poskytovatel *OpenAI
+Compatible*, model `gemini-3.1-flash-lite`, *Base URL*
+`https://generativelanguage.googleapis.com/v1beta/openai/`) je v souboru
+`/opt/tljh/user/share/jupyter/nbi/config.json`. Co si uživatel změní v *NBI
+Settings*, uloží se jako jeho vlastní nastavení nad tím společným.
+
+TODO: doplnit obsah souboru `config.json`.
 
 Uživatelé pak musí restartovat svůj server (*File → Hub Control Panel → Stop My
-Server* a znovu spustit). API klíč si každý vloží sám v nastavení Jupyternauta
-(*Secrets and API keys*), uloží se do souboru `.env` v jeho domovském adresáři,
-takže na serveru se žádný společný klíč neukládá.
+Server* a znovu spustit). API klíč si každý vloží sám v *NBI Settings*, uloží se
+do `~/.jupyter/nbi/config.json` v jeho domovském adresáři, takže na serveru se
+žádný společný klíč neukládá.
+
+Chatbook umí spouštět vygenerovaný kód automaticky. Volbu *Auto-run* lze
+uživatelům zakázat proměnnou prostředí
+`NBI_CHATBOOK_MAX_EXECUTION_MODE=always-confirm`.
 
 
 > **⚠️ Poznámka:** Tento dokument byl vygenerován umělou inteligencí. Příkazy a postupy byly následně zkontrolovány a ověřeny. 
