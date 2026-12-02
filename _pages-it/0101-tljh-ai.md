@@ -20,6 +20,8 @@ vlastní API klíč.
 
 Na obrázcích je červeně zarámováno, kam se má kliknout nebo co vyplnit. V zásadě si musíte jen zkopírovat svůj API klíč z Google AI Studia a vložit ho do Jupyternauta. Pak už můžete psát dotazy do chatu nebo přímo do zápisníku. Výhodou oproti klasickému chatGPT je, že asistent běží přímo na serveru a má přístup k zápisníku a souborům, takže se dá ptát na konkrétní kód nebo data.
 
+Pro přihlášení ke službám Google můžete použít svůj běžný účet Google nebo univerzitní email.
+
 ### 1. Získání API klíče v Google AI Studiu
 
 1. Přihlaste se svým Google účtem na <https://aistudio.google.com>.
