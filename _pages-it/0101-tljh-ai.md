@@ -11,14 +11,14 @@ zprovoznit a používat AI asistenta.
 
 Na serveru je nainstalováno rozšíření [Jupyter AI](https://jupyter-ai.readthedocs.io/).
 Přidává do JupyterLabu chatovacího asistenta Jupyternauta. Ten umí odpovídat na dotazy,
-vysvětlovat a opravovat kód nebo vygenerovat celý zápisník. Asistent potřebuje
-jazykový model. Nejjednodušší je použít Gemini od Googlu, který má pro běžné
-používání bezplatnou úroveň (*free tier*). Každý uživatel si k tomu vytvoří
-vlastní API klíč.
+vysvětlovat a opravovat kód a vložit vygenerovaný kód přímo do zápisníku. Jako
+jazykový model se používá Gemini od Googlu, který má pro běžné používání
+bezplatnou úroveň (*free tier*). Model je na serveru přednastavený, každý
+uživatel si jen vytvoří a vloží vlastní API klíč.
 
 ## User
 
-Na obrázcích je červeně zarámováno, kam se má kliknout nebo co vyplnit. V zásadě si musíte jen zkopírovat svůj API klíč z Google AI Studia a vložit ho do Jupyternauta. Pak už můžete psát dotazy do chatu nebo přímo do zápisníku. Výhodou oproti klasickému chatGPT je, že asistent běží přímo na serveru a má přístup k zápisníku a souborům, takže se dá ptát na konkrétní kód nebo data.
+Na obrázcích je červeně zarámováno, kam se má kliknout nebo co vyplnit. V zásadě si musíte jen zkopírovat svůj API klíč z Google AI Studia a vložit ho do nastavení Jupyternauta. Pak už můžete psát dotazy do chatu. Výhodou oproti klasickému chatGPT je, že asistent běží přímo na serveru a má přístup k zápisníku a souborům, takže se dá ptát na konkrétní kód nebo data.
 
 Pro přihlášení ke službám Google můžete použít svůj běžný účet Google nebo univerzitní email.
 
@@ -51,161 +51,90 @@ klíče) a vytvořte nový.
 
 ### 2. Vložení klíče do JupyterLabu
 
-1. V levém panelu JupyterLabu klikněte na ikonu chatu (dvě bubliny). Otevře se
-   Jupyternaut.
+1. V levém panelu JupyterLabu klikněte na ikonu chatu (dvě bubliny, úplně dole).
+   Otevře se panel chatu. Klikněte na *New chat*.
 
-   ![](../images/TLJH/jupyternaut.png)
+   ![](../images/TLJH/chat_novy.png)
 
-2. Klikněte na ozubené kolo v horní části panelu.
-3. V části *Language model* vyberte jako *Completion model* některý model
-   Gemini, např. `Gemini :: gemini-2.5-flash`.
-4. Objeví se pole pro `GOOGLE_API_KEY`. Vložte do něj zkopírovaný klíč.
-5. Uložte tlačítkem *Save Changes* a šipkou vlevo nahoře se vraťte do chatu.
+2. Otevře se nový chat. Dole pod polem pro zprávu klikněte na modré ozubené kolo
+   vedle jména *Jupyternaut*.
 
-   ![](../images/TLJH/jupyternaut_settings.png)
+   ![](../images/TLJH/chat_prazdny.png)
 
-Nastavení se uloží do vašeho profilu, takže ho stačí udělat jednou.
+3. V pravé části se otevře záložka *Jupyternaut settings*. Sjeďte dolů do části
+   *Secrets and API keys* a klikněte na *Add secret*.
+
+   ![](../images/TLJH/secrets.png)
+
+4. Do pole *Secret name* napište `GEMINI_API_KEY`, do pole *Secret value* vložte
+   zkopírovaný klíč a potvrďte zelenou fajfkou.
+
+   ![](../images/TLJH/secret_pridat.png)
+
+5. Objeví se hláška *Secret added successfully* a klíč `GEMINI_API_KEY` v seznamu.
+   Ikonou tužky ho můžete později změnit, ikonou koše smazat.
+
+   ![](../images/TLJH/secret_ulozen.png)
+
+Záložku s nastavením pak můžete zavřít. Model vybírat nemusíte, je přednastavený.
+Nastavení stačí udělat jednou.
+
+Klíč se uloží do souboru `.env` ve vašem domovském adresáři. Soubor nemažte,
+nikomu ho neposílejte a nekopírujte ho do sdílených složek.
 
 ### 3. Použití
 
-Dotaz napište do pole *Ask Jupyternaut* dole v panelu. Užitečné příkazy:
+1. Otevřete nebo vytvořte zápisník. Chat zůstane v levém panelu vedle něj.
 
-* `/fix`: opraví buňku s chybou, kterou máte vybranou v zápisníku,
-* `/generate <popis>`: vygeneruje nový zápisník podle textového zadání,
-* `/learn <soubor nebo adresář>` a `/ask <dotaz>`: naučí asistenta vaše soubory
-  a pak se na ně můžete ptát (vyžaduje embedding model, s Gemini nemusí být
-  dostupné),
-* `@file:<cesta>`: přiloží k dotazu obsah souboru,
-* `/help`: nápověda, `/clear`: vymaže chat.
+   ![](../images/TLJH/chat_zapisnik.png)
 
-### 4. Inline doplňování kódu
+2. Dotaz napište do pole *Type a chat message…* a odešlete klávesou `Enter`
+   nebo modrou šipkou. Znakem `@` můžete někoho zmínit, sponkou přiložit
+   k dotazu soubor.
 
-Jupyternaut umí při psaní v buňce navrhovat, jak kód pokračuje. Návrh se zobrazí
-šedě kurzívou přímo v buňce a stačí ho přijmout klávesou. Funguje v Pythonu i v R.
+   ![](../images/TLJH/chat_dotaz.png)
 
-**Nastavení (stačí jednou):**
+3. Jupyternaut odpoví v chatu. Pod každým blokem kódu jsou tlačítka: vložit kód
+   jako novou buňku nad nebo pod aktivní buňku, nahradit obsah aktivní buňky
+   (*Replace selection (active cell)*) a zkopírovat do schránky.
 
-1. Otevřete nastavení Jupyternauta (ozubené kolo v panelu chatu, viz bod 2).
-   V části *Inline completions model* vyberte model, např.
-   `Gemini :: gemini-2.5-flash`, a uložte tlačítkem *Save Changes*. Použije se
-   stejný `GOOGLE_API_KEY` jako pro chat.
+   ![](../images/TLJH/chat_odpoved.png)
 
-   ![](../images/TLJH/inline_nastaveni.png)
+4. Klikněte do buňky v zápisníku, kam chcete kód vložit, a použijte tlačítko
+   *Replace selection (active cell)*. Kód se objeví v buňce.
 
-2. Dole na stránce ve stavovém řádku klikněte na oranžovou ikonu Jupyternauta
-   a zaškrtněte *Enable completions by Jupyternaut*.
+   ![](../images/TLJH/chat_vlozit.png)
 
-   ![](../images/TLJH/inline_zapnuti.png)
+5. Buňku spusťte jako obvykle (`Shift+Enter`).
 
-**Ovládání.** Při psaní se po chvíli objeví šedý návrh. Klávesou `Tab` ho
-přijmete, `Alt+[` a `Alt+]` přepínají mezi více návrhy (pokud jich je víc).
-Pokud budete psát dál, návrh se zahodí nebo upraví.
+   ![](../images/TLJH/chat_vysledek.png)
 
-![](../images/TLJH/inline_python_navrh.png)
+Navržený kód vždy zkontrolujte. Každý dotaz čerpá denní limit bezplatné úrovně.
 
-Po přijetí návrhu a spuštění buňky dostanete výsledek:
+### 4. Když AI neodpovídá
 
-![](../images/TLJH/inline_python_vysledek.png)
+Pokud místo odpovědi dostanete chybu s kódem `503` a textem *This model is
+currently experiencing high demand*, nejde o chybu serveru ani vašeho klíče.
+Model Gemini je u Googlu momentálně přetížený. Počkejte chvíli a dotaz pošlete
+znovu.
 
-**Tip: napište komentář.** Do prázdné buňky napište komentář, co chcete udělat
-(např. `# Vykresleni funkce sinus`), a inline doplňování ukáže návrh, jak kód
-dokončit. Čím konkrétnější komentář, tím lepší návrh. Obecný komentář
-`# Vykresleni dat` dá v R jen obecnou šablonu s vymyšlenými sloupci `x_col`
-a `y_col`:
+![](../images/TLJH/chat_chyba503.png)
 
-![](../images/TLJH/inline_r_navrh.png)
-
-Pokud v komentáři uvedete názvy proměnných a sloupců (které jste si předtím
-vypsali např. příkazem `names(data)`), dostanete rovnou funkční kód:
-
-![](../images/TLJH/inline_r_vysledek.png)
-
-Navržený kód vždy zkontrolujte. Každý návrh je dotaz na API a čerpá denní limit
-bezplatné úrovně. Pokud vás doplňování ruší, stejným menu ve stavovém řádku ho
-vypnete.
-
-### 5. Magie `%%ai` v zápisníku
-
-AI je možné volat i přímo ze zápisníku pomocí magie `%%ai`
-(viz [dokumentace](https://jupyter-ai.readthedocs.io/en/latest/users/index.html#the-ai-and-ai-magic-commands)).
-Potřebujete k tomu dvě věci: načtené rozšíření a API klíč.
-
-**Načtení rozšíření.** Spusťte v *samostatné* buňce:
-
-```
-%load_ext jupyter_ai_magics
-```
-
-Nespojujte to do jedné buňky s `%%ai`. Jinak dostanete chybu
-`UsageError: Cell magic %%ai not found`. Po každém restartu kernelu je potřeba
-rozšíření načíst znovu (nebo použijte automatické načítání, viz možnost c níže).
-
-**API klíč.** Magie nečte klíč z nastavení Jupyternauta. Bere ho z proměnné
-prostředí `GOOGLE_API_KEY` v běžícím kernelu. Nastavit ji můžete několika
-způsoby:
-
-* **a) Zadat klíč při spuštění.** Klíč se nikam neuloží, po restartu kernelu ho
-  zadáte znovu.
-
-  ```python
-  import os, getpass
-  os.environ["GOOGLE_API_KEY"] = getpass.getpass("Gemini API klíč: ")
-  ```
-
-* **b) Načíst klíč ze souboru.** Uložte klíč do souboru `~/.gemini_key`
-  v domovském adresáři a v terminálu mu nastavte práva jen pro sebe
-  (`chmod 600 ~/.gemini_key`). V zápisníku ho pak načtete takto:
-
-  ```python
-  import os
-  os.environ["GOOGLE_API_KEY"] = open(os.path.expanduser("~/.gemini_key")).read().strip()
-  ```
-
-* **c) Automaticky při startu každého kernelu (doporučeno).** Uložte klíč do
-  souboru jako v bodě b) a vytvořte soubor
-  `~/.ipython/profile_default/startup/00-gemini.py` s tímto obsahem:
-
-  ```python
-  import os
-  _klic = os.path.expanduser("~/.gemini_key")
-  if os.path.exists(_klic):
-      os.environ["GOOGLE_API_KEY"] = open(_klic).read().strip()
-  get_ipython().run_line_magic("load_ext", "jupyter_ai_magics")
-  ```
-
-  Po restartu kernelu je klíč nastavený a rozšíření načtené. V zápisníku pak
-  můžete rovnou psát `%%ai`.
-
-* **d) Buňkou `%env GOOGLE_API_KEY=...`.** Funguje, ale klíč zůstane uložený
-  v zápisníku. Pokud to použijete, buňku po spuštění smažte a zápisník
-  s klíčem nikomu neposílejte.
-
-Nefunguje `export GOOGLE_API_KEY=...` v `~/.bashrc`. Jupyter server spouští hub,
-ne přihlašovací shell, takže kernel tuto proměnnou nevidí.
-
-**Použití.** Pak už stačí:
-
-```
-%%ai gemini:gemini-2.5-flash
-Vysvětli, co dělá funkce numpy.linspace.
-```
-
-Seznam dostupných modelů Gemini vypíše `%ai list gemini`.
+Pokud chyba zmiňuje neplatný klíč (*API key not valid*), zkontrolujte v nastavení
+Jupyternauta, že je klíč vložený celý a pod názvem přesně `GEMINI_API_KEY`.
+Při překročení limitu bezplatné úrovně (chyba `429`) je potřeba počkat do dalšího
+dne.
 
 ## Admin
 
 ### Instalace Jupyter AI
 
-AI asistenta Jupyternauta zprovozníte instalací rozšíření
-a poskytovatele pro Gemini.
-
-```
-sudo -E pip install jupyter-ai langchain-google-genai
-```
+TODO: doplnit příkaz pro instalaci Jupyter AI v3 a přednastavení modelu Gemini.
 
 Uživatelé pak musí restartovat svůj server (*File → Hub Control Panel → Stop My
-Server* a znovu spustit). API klíč si každý vloží sám v nastavení Jupyternauta,
-takže na serveru se žádný klíč neukládá.
+Server* a znovu spustit). API klíč si každý vloží sám v nastavení Jupyternauta
+(*Secrets and API keys*), uloží se do souboru `.env` v jeho domovském adresáři,
+takže na serveru se žádný společný klíč neukládá.
 
 
 > **⚠️ Poznámka:** Tento dokument byl vygenerován umělou inteligencí. Příkazy a postupy byly následně zkontrolovány a ověřeny. 
