@@ -96,6 +96,26 @@ Pod výstupem každé spuštěné buňky se po najetí myší objeví tlačítka
 chybou, je navíc *Troubleshoot*. Výstup se tím pošle do chatu a AI ho vysvětlí
 nebo navrhne opravu.
 
+#### Režimy Ask a Agent
+
+Vedle pole pro dotaz je rozbalovací nabídka s režimem chatu. Liší se tím, zda
+AI jen radí, nebo sama mění zápisník.
+
+* **Ask** (výchozí) je poradce. AI vidí otevřený zápisník, ale nic v něm
+  nemění. Odpoví textem a kódem v chatu a kód si do buňky vložíte sami. Na
+  jeden dotaz připadá jeden požadavek na model, takže šetří limit bezplatné
+  úrovně. Hodí se na vysvětlení kódu, chyby nebo pojmu.
+* **Agent** pracuje samostatně. Umí přidávat buňky (i Markdown), upravovat
+  a spouštět zápisníky, číst a měnit soubory a spouštět příkazy v terminálu.
+  Pokyn typu „načti data, vykresli graf a okomentuj ho“ si rozloží na kroky,
+  buňky sám spustí, podívá se na výstup a případně opraví chybu. Každý krok
+  je ale další dotaz na model, takže se rychleji vyčerpá limit za minutu
+  (chyba `429`).
+
+Na běžnou práci doporučuji režim *Ask*: víte, co se v zápisníku děje, a
+šetříte limit. *Agent* se hodí, když chcete rychle sestavit celý zápisník.
+Jeho práci ale vždy zkontrolujte.
+
 ### 4. Chatbook: analýza dat přirozeným jazykem
 
 Chatbook je zápisník, do jehož buněk nepíšete kód, ale pokyny v přirozeném
