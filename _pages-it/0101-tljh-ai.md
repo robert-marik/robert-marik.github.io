@@ -27,6 +27,32 @@ Jako jazykový model se používá Gemini od Googlu, který má pro běžné pou
 bezplatnou úroveň (*free tier*). Model je na serveru přednastavený, každý
 uživatel si jen vytvoří a vloží vlastní API klíč.
 
+## Obsah
+
+**Co potřebujete?**
+
+* Nastavit AI poprvé → [Získání API klíče](#klic) a [vložení klíče](#vlozeni-klice)
+* Zeptat se na kód nebo chybu → [Chat](#chat)
+* Prozkoumat data bez psaní kódu → [Chatbook](#chatbook)
+* Nechat si napsat kód do buňky → [AI pomocník v zápisníku](#zapisnik)
+* AI neodpovídá nebo buňka visí → [Když AI neodpovídá](#problemy)
+* Hláška *You have reached a rate limit* → [Vyčerpaný limit](#rate-limit)
+* Změnit model → [Změna modelu](#zmena-modelu)
+* Nemám soukromý účet Google → [Jiný poskytovatel](#jiny-poskytovatel)
+* Spravuji server → [Admin](#admin)
+
+**Celý obsah**
+
+* [User](#user)
+  1. [Získání API klíče v Google AI Studiu](#klic)
+  2. [Vložení klíče do Notebook Intelligence](#vlozeni-klice)
+  3. [Chat](#chat) ([režimy Ask a Agent](#rezimy))
+  4. [Chatbook: analýza dat přirozeným jazykem](#chatbook) ([tipy a triky](#tipy))
+  5. [AI pomocník v obyčejném zápisníku](#zapisnik)
+  6. [Když AI neodpovídá](#problemy) ([rate limit](#rate-limit), [změna modelu](#zmena-modelu), [aktuální názvy modelů](#nazvy-modelu))
+  7. [Jiný poskytovatel místo Gemini](#jiny-poskytovatel)
+* [Admin](#admin)
+
 ## User
 
 Na obrázcích je červeně zarámováno, kam se má kliknout, co vyplnit nebo čeho
@@ -41,7 +67,7 @@ sice vytvoříte, ale každý dotaz skončí hláškou o vyčerpaném limitu (*Y
 reached a rate limit*) a Google vás vyzve k nastavení placení. Pokud soukromý
 účet Google použít nechcete, můžete použít jiného poskytovatele (viz část 7).
 
-### 1. Získání API klíče v Google AI Studiu
+### 1. Získání API klíče v Google AI Studiu {#klic}
 
 1. Přihlaste se svým soukromým Google účtem na <https://aistudio.google.com>.
 2. Vlevo dole klikněte na ikonu klíče (případně *Dashboard → API Keys*).
@@ -68,7 +94,7 @@ počet dotazů za minutu a za den.
 do sdílených souborů. Pokud unikne, v AI Studiu ho smažte (tři tečky v řádku
 klíče) a vytvořte nový.
 
-### 2. Vložení klíče do Notebook Intelligence
+### 2. Vložení klíče do Notebook Intelligence {#vlozeni-klice}
 
 1. V levém svislém panelu JupyterLabu klikněte na ikonu s hvězdičkami (úplně
    dole). Otevře se panel *Notebook Intelligence* s chatem.
@@ -89,7 +115,7 @@ Klíč se uloží jako prostý text do souboru `~/.jupyter/nbi/config.json` ve v
 domovském adresáři. Soubor nemažte, nikomu ho neposílejte a nekopírujte ho do
 sdílených složek.
 
-### 3. Chat
+### 3. Chat {#chat}
 
 Chat je v levém panelu *Notebook Intelligence* (viz obrázek výše). Dotaz
 napište do pole *Ask Notebook Intelligence…* a odešlete klávesou `Enter` nebo
@@ -102,7 +128,7 @@ Pod výstupem každé spuštěné buňky se po najetí myší objeví tlačítka
 chybou, je navíc *Troubleshoot*. Výstup se tím pošle do chatu a AI ho vysvětlí
 nebo navrhne opravu.
 
-#### Režimy Ask a Agent
+#### Režimy Ask a Agent {#rezimy}
 
 Vedle pole pro dotaz je rozbalovací nabídka s režimem chatu. Liší se tím, zda
 AI jen radí, nebo sama mění zápisník.
@@ -122,7 +148,7 @@ Na běžnou práci doporučuji režim *Ask*: víte, co se v zápisníku děje, a
 šetříte limit. *Agent* se hodí, když chcete rychle sestavit celý zápisník.
 Jeho práci ale vždy zkontrolujte.
 
-### 4. Chatbook: analýza dat přirozeným jazykem
+### 4. Chatbook: analýza dat přirozeným jazykem {#chatbook}
 
 Chatbook je zápisník, do jehož buněk nepíšete kód, ale pokyny v přirozeném
 jazyce. AI k nim vygeneruje kód, spustí ho a pod buňku vypíše výsledek. Hodí se
@@ -196,7 +222,7 @@ Ukázka pracuje se souborem `rys.xls` s počty rysů a zajíců v letech 1900–
 
     ![](../images/TLJH/chatbook_prepnuti.png)
 
-#### Tipy a triky
+#### Tipy a triky {#tipy}
 
 **Krátký kód bez zbytečností.** AI má sklon psát kód složitější, než je
 potřeba: přidává funkce, kontroly a parametry, o které jste nežádali. Pomůže
@@ -218,7 +244,7 @@ a vzorců.
 
 ![](../images/TLJH/chatbook_markdown.png)
 
-### 5. AI pomocník v obyčejném zápisníku
+### 5. AI pomocník v obyčejném zápisníku {#zapisnik}
 
 AI můžete používat i v běžném zápisníku v Pythonu nebo R. Kód tam píšete vy
 a AI vám pomůže s jednotlivými buňkami.
@@ -255,7 +281,7 @@ a AI vám pomůže s jednotlivými buňkami.
 
 Navržený kód vždy zkontrolujte. Každý dotaz čerpá denní limit bezplatné úrovně.
 
-### 6. Když AI neodpovídá
+### 6. Když AI neodpovídá {#problemy}
 
 Model Gemini běží na serverech Googlu a ty jsou občas přetížené. Nejde o
 chybu našeho serveru ani vašeho klíče. Google v takové chvíli odmítá dotazy
@@ -301,7 +327,7 @@ Další chyby:
 * `404`: model s tímto názvem neexistuje. Zkontrolujte, že je název modelu
   napsaný přesně (viz dále).
 
-#### Hláška „You have reached a rate limit“
+#### Hláška „You have reached a rate limit“ {#rate-limit}
 
 Bezplatná úroveň má omezený počet dotazů za minutu a za den. Tato hláška (a
 chyba `429`) znamená, že jste limit vyčerpali. Nejde o chybu, klíč je dál
@@ -323,12 +349,8 @@ Pokud hláška přijde hned při prvním dotazu, nejspíš máte klíč z univer
   <https://aistudio.google.com/rate-limit>. Limity se počítají pro celý
   projekt v AI Studiu, ne pro jednotlivý klíč, takže založení dalšího klíče ve
   stejném projektu nepomůže.
-* **Tip:** Pokud máte víc soukromých účtů Google, vytvořte si klíč v každém
-  z nich. Každý účet má svůj projekt, a tedy i své limity. Když na jednom
-  účtu limit vyčerpáte, vložte do *NBI Settings → General → API key* klíč
-  z druhého účtu. Model ani *Base URL* se nemění.
 
-#### Změna modelu
+#### Změna modelu {#zmena-modelu}
 
 1. V panelu *Notebook Intelligence* klikněte na ozubené kolo a v *NBI
    Settings* zůstaňte v části *General* (stejné místo jako při vkládání klíče
@@ -363,7 +385,7 @@ nejvyšší limity, pro práci v zápisníku stačí. Modely jen s *flash* (nap�
 serverem nejsou vyzkoušené. Modely s *preview* v názvu Google po čase ruší
 bez náhrady, proto volte raději modely bez této přípony.
 
-#### Kde najít aktuální názvy
+#### Kde najít aktuální názvy {#nazvy-modelu}
 
 Google modely průběžně přidává a staré vypíná. Pokud tento návod zastará,
 aktuální stav najdete zde:
@@ -377,7 +399,7 @@ aktuální stav najdete zde:
 * <https://aistudio.google.com>: v Google AI Studiu si můžete model vybrat
   a rovnou vyzkoušet, jestli odpovídá, než ho nastavíte v Jupyteru.
 
-### 7. Jiný poskytovatel místo Gemini
+### 7. Jiný poskytovatel místo Gemini {#jiny-poskytovatel}
 
 Notebook Intelligence nemusí používat jen Gemini. Poskytovatel *OpenAI
 Compatible* funguje s každou službou, která nabízí rozhraní kompatibilní
@@ -422,7 +444,7 @@ bezpečně mimo zápisníky. Návrat ke Gemini: *Model* `gemini-3.1-flash-lite`,
 *Base URL* `https://generativelanguage.googleapis.com/v1beta/openai/` a do
 *API key* klíč z Google AI Studia.
 
-## Admin
+## Admin {#admin}
 
 ### Instalace Notebook Intelligence
 
