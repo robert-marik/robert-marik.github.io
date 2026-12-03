@@ -35,11 +35,14 @@ ho do nastavení Notebook Intelligence. To stačí udělat jednou. Výhodou opro
 klasickému ChatGPT je, že asistent běží přímo na serveru a vidí váš zápisník
 a soubory, takže se dá ptát na konkrétní kód nebo data a kód se rovnou spouští.
 
-Pro přihlášení ke službám Google můžete použít svůj běžný účet Google nebo univerzitní email.
+Pro přihlášení ke službám Google použijte svůj **soukromý účet Google**
+(např. `@gmail.com`). Univerzitní účty bezplatnou úroveň nemají. Klíč z nich
+sice vytvoříte, ale každý dotaz skončí hláškou o vyčerpaném limitu (*You have
+reached a rate limit*) a Google vás vyzve k nastavení placení.
 
 ### 1. Získání API klíče v Google AI Studiu
 
-1. Přihlaste se svým Google účtem na <https://aistudio.google.com>.
+1. Přihlaste se svým soukromým Google účtem na <https://aistudio.google.com>.
 2. Vlevo dole klikněte na ikonu klíče (případně *Dashboard → API Keys*).
 
    ![](../images/TLJH/ai_studio.png)
@@ -303,6 +306,10 @@ Bezplatná úroveň má omezený počet dotazů za minutu a za den. Tato hlášk
 chyba `429`) znamená, že jste limit vyčerpali. Nejde o chybu, klíč je dál
 v pořádku. **Billing nenastavujte**, propojili byste projekt s platební
 kartou a za dotazy byste platili. Pro práci ve výuce bezplatná úroveň stačí.
+
+Pokud hláška přijde hned při prvním dotazu, nejspíš máte klíč z univerzitního
+účtu. Ten bezplatnou úroveň nemá. Vytvořte si klíč pod soukromým účtem Google
+(viz část 1) a vložte ho do *NBI Settings*.
 
 * Pokud jste narazili na limit za minutu (typicky v režimu *Agent*, který
   posílá mnoho dotazů rychle za sebou), stačí chvíli počkat a dotaz zopakovat.
