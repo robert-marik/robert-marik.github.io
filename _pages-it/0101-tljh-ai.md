@@ -415,7 +415,7 @@ Bezplatné služby (stav k prosinci 2026):
 
 | služba | Base URL | Model (příklad) | podmínky |
 |---|---|---|---|
-| [e-INFRA CZ](https://docs.cerit.io/en/docs/ai-as-a-service/ai-api) | `https://llm.ai.e-infra.cz/v1` | `qwen3.8-27b`, `gpt-oss-120b` | zdarma s účtem MetaCentrum, jen pro výzkum a závěrečné práce |
+| [e-INFRA CZ](https://docs.cerit.io/en/docs/ai-as-a-service/ai-api) | `https://llm.ai.e-infra.cz/v1` | `qwen3.8-27b`, `gpt-oss-120b` | zdarma, účet u e-INFRA mají všichni studenti a akademici českých vysokých škol, jen pro výzkum a závěrečné práce |
 | [Groq](https://console.groq.com/docs/rate-limits) | `https://api.groq.com/openai/v1` | `openai/gpt-oss-120b` | bezplatný plán, 30 dotazů za minutu a 1000 za den |
 | [OpenRouter](https://openrouter.ai/docs/faq) | `https://openrouter.ai/api/v1` | `openrouter/free` nebo model s příponou `:free` | 50 dotazů za den zdarma |
 
