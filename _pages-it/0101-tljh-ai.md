@@ -21,6 +21,8 @@ Přidává do JupyterLabu tři věci:
   jen pokyny typu „načti data“, „vykresli graf“, AI k nim vytvoří a spustí kód.
   Nakonec si celý postup necháte převést na obyčejný zápisník v Pythonu nebo R.
 
+Ukázka práce s Notebook Intelligence je v [krátkém videu](https://youtu.be/4JV8jkmK5J0).
+
 Jako jazykový model se používá Gemini od Googlu, který má pro běžné používání
 bezplatnou úroveň (*free tier*). Model je na serveru přednastavený, každý
 uživatel si jen vytvoří a vloží vlastní API klíč.
