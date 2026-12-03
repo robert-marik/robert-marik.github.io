@@ -38,7 +38,8 @@ a soubory, takže se dá ptát na konkrétní kód nebo data a kód se rovnou sp
 Pro přihlášení ke službám Google použijte svůj **soukromý účet Google**
 (např. `@gmail.com`). Univerzitní účty bezplatnou úroveň nemají. Klíč z nich
 sice vytvoříte, ale každý dotaz skončí hláškou o vyčerpaném limitu (*You have
-reached a rate limit*) a Google vás vyzve k nastavení placení.
+reached a rate limit*) a Google vás vyzve k nastavení placení. Pokud soukromý
+účet Google použít nechcete, můžete použít jiného poskytovatele (viz část 7).
 
 ### 1. Získání API klíče v Google AI Studiu
 
@@ -322,6 +323,10 @@ Pokud hláška přijde hned při prvním dotazu, nejspíš máte klíč z univer
   <https://aistudio.google.com/rate-limit>. Limity se počítají pro celý
   projekt v AI Studiu, ne pro jednotlivý klíč, takže založení dalšího klíče ve
   stejném projektu nepomůže.
+* **Tip:** Pokud máte víc soukromých účtů Google, vytvořte si klíč v každém
+  z nich. Každý účet má svůj projekt, a tedy i své limity. Když na jednom
+  účtu limit vyčerpáte, vložte do *NBI Settings → General → API key* klíč
+  z druhého účtu. Model ani *Base URL* se nemění.
 
 #### Změna modelu
 
@@ -371,6 +376,51 @@ aktuální stav najdete zde:
   přihlášení stejným účtem, se kterým jste vytvořili klíč).
 * <https://aistudio.google.com>: v Google AI Studiu si můžete model vybrat
   a rovnou vyzkoušet, jestli odpovídá, než ho nastavíte v Jupyteru.
+
+### 7. Jiný poskytovatel místo Gemini
+
+Notebook Intelligence nemusí používat jen Gemini. Poskytovatel *OpenAI
+Compatible* funguje s každou službou, která nabízí rozhraní kompatibilní
+s OpenAI. Jiného poskytovatele využijete, pokud nemáte soukromý účet Google,
+vyčerpali jste limit nebo je Gemini dlouho přetížená.
+
+1. Zaregistrujte se u vybrané služby (viz tabulka) a vytvořte si API klíč.
+2. V *NBI Settings → General → Chat model* nechte *Provider* na *OpenAI
+   Compatible* a přepište tři pole: *API key*, *Model* a *Base URL*.
+3. Nahoře by mělo u *Chat model provider* a *Model list* svítit zelené *OK*.
+
+Bezplatné služby (stav k prosinci 2026):
+
+| služba | Base URL | Model (příklad) | podmínky |
+|---|---|---|---|
+| [e-INFRA CZ](https://docs.cerit.io/en/docs/ai-as-a-service/ai-api) | `https://llm.ai.e-infra.cz/v1` | `qwen3.8-27b`, `gpt-oss-120b` | zdarma s účtem MetaCentrum, jen pro výzkum a závěrečné práce |
+| [Groq](https://console.groq.com/docs/rate-limits) | `https://api.groq.com/openai/v1` | `openai/gpt-oss-120b` | bezplatný plán, 30 dotazů za minutu a 1000 za den |
+| [OpenRouter](https://openrouter.ai/docs/faq) | `https://openrouter.ai/api/v1` | `openrouter/free` nebo model s příponou `:free` | 50 dotazů za den zdarma |
+
+* **e-INFRA CZ** je česká akademická infrastruktura a modely běží na jejích
+  serverech v ČR. Potřebujete [účet
+  MetaCentrum](https://www.metacentrum.cz/cs/VO/index.html), který
+  mohou získat zaměstnanci a studenti českých vysokých škol. Klíč vytvoříte
+  na <https://chat.ai.e-infra.cz> v *Nastavení → Účet → API klíče*. Služba je
+  určená pro výzkum a závěrečné práce, **ne pro výuku**. Najednou zpracuje
+  nejvýš 4 dotazy. Neposílejte do ní osobní ani citlivá data. Aktuální názvy
+  modelů jsou na stránce [LLM
+  models](https://docs.cerit.io/en/docs/ai-as-a-service/llm-models).
+* **Groq** vytvoří klíč na <https://console.groq.com/keys>. Limity
+  jednotlivých modelů jsou na stránce [Rate
+  limits](https://console.groq.com/docs/rate-limits).
+* **OpenRouter** zprostředkuje modely mnoha firem. Zdarma jsou ty s příponou
+  `:free`, jejich seznam je na <https://openrouter.ai/models?max_price=0>.
+  Model `openrouter/free` vybere některý bezplatný model sám.
+
+Bezplatné modely jiných služeb nejsou s naším serverem vyzkoušené. Chat
+v režimu *Ask* by měl fungovat. Režim *Agent* a Chatbook ale potřebují, aby
+model uměl volat nástroje, a to slabší modely nemusí zvládat.
+
+Do *NBI Settings* se vejde jen jeden klíč najednou. Ostatní klíče si uložte
+bezpečně mimo zápisníky. Návrat ke Gemini: *Model* `gemini-3.1-flash-lite`,
+*Base URL* `https://generativelanguage.googleapis.com/v1beta/openai/` a do
+*API key* klíč z Google AI Studia.
 
 ## Admin
 
