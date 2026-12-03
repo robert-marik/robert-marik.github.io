@@ -253,15 +253,117 @@ Navržený kód vždy zkontrolujte. Každý dotaz čerpá denní limit bezplatn�
 
 ### 6. Když AI neodpovídá
 
-Pokud místo odpovědi dostanete chybu s kódem `503` a textem *This model is
-currently experiencing high demand*, nejde o chybu serveru ani vašeho klíče.
-Model Gemini je u Googlu momentálně přetížený. Počkejte chvíli a dotaz pošlete
-znovu.
+Model Gemini běží na serverech Googlu a ty jsou občas přetížené. Nejde o
+chybu našeho serveru ani vašeho klíče. Google v takové chvíli odmítá dotazy
+s chybou `503`.
 
-Pokud chyba zmiňuje neplatný klíč (*API key not valid*), zkontrolujte v *NBI
-Settings → General*, že je v poli *API key* vložený celý klíč bez mezer navíc.
-Při překročení limitu bezplatné úrovně (chyba `429`) je potřeba počkat do
-dalšího dne.
+#### Jak se to projevuje
+
+* **V chatu** se místo odpovědi objeví chyba `503` s textem *This model is
+  currently experiencing high demand*.
+* **V Chatbooku** buňka zůstane ve stavu `[*]`, dialog s navrženým kódem
+  nepřijde a vpravo dole je u kernelu stav `Unknown`. Takhle to může vydržet
+  až 10 minut, protože server dotaz na pozadí sám opakuje. Pak se v buňce
+  objeví chyba `generate failed ... 500 {"error": "Chatbook code generation
+  failed"}`. To je jen obecná hláška, skutečnou příčinou bývá právě přetížení
+  Gemini.
+
+Ne každé čekání je ale chyba AI:
+
+| co vidíte | co to znamená |
+|---|---|
+| kernel *Busy* a dialog s kódem už proběhl | AI odpověděla, počítá se váš kód (dlouhý výpočet) |
+| kernel *Idle* a nic se neděje | dialog *Review generated code* čeká na *Run* (může být odscrollovaný) |
+| *Disconnected* nebo *Server connection error* | problém s Jupyter serverem, ne s AI |
+
+#### Co dělat
+
+1. Nečekejte 10 minut. Pokud po minutě nic nepřišlo, zastavte výpočet
+   tlačítkem ■ (*Interrupt*) a buňku nebo dotaz spusťte znovu.
+2. Pokud chyba trvá, počkejte chvíli a zkuste to znovu. Přetížení bývá
+   krátkodobé. Největší nápor je během pracovní doby v Severní Americe, tedy
+   zhruba od 15:00 do 2:00 našeho času. Dopoledne bývá klid, a proto
+   náročnější práci s AI (režim *Agent*, delší Chatbook) plánujte raději na
+   dopoledne.
+3. Pokud přetížení trvá déle, přepněte na jiný model (viz dále).
+
+Další chyby:
+
+* *API key not valid* (chyby `401`, `403`): zkontrolujte v *NBI Settings →
+  General*, že je v poli *API key* vložený celý klíč bez mezer navíc.
+* `429`, *RESOURCE_EXHAUSTED* nebo *You have reached a rate limit. Set up
+  billing to increase your limits and unblock your work*: vyčerpali jste limit
+  bezplatné úrovně (viz následující odstavec).
+* `404`: model s tímto názvem neexistuje. Zkontrolujte, že je název modelu
+  napsaný přesně (viz dále).
+
+#### Hláška „You have reached a rate limit“
+
+Bezplatná úroveň má omezený počet dotazů za minutu a za den. Tato hláška (a
+chyba `429`) znamená, že jste limit vyčerpali. Nejde o chybu, klíč je dál
+v pořádku. **Billing nenastavujte**, propojili byste projekt s platební
+kartou a za dotazy byste platili. Pro práci ve výuce bezplatná úroveň stačí.
+
+* Pokud jste narazili na limit za minutu (typicky v režimu *Agent*, který
+  posílá mnoho dotazů rychle za sebou), stačí chvíli počkat a dotaz zopakovat.
+  Pak přepněte do režimu *Ask*, který posílá jen jeden dotaz na každou otázku.
+* Pokud jste vyčerpali denní limit, obnoví se o půlnoci tichomořského času,
+  tedy v 9:00 ráno našeho času.
+* Mezitím můžete zkusit přepnout na jiný model (viz dále). Limity se liší
+  podle modelu, takže na jiném modelu můžete mít limit ještě volný.
+* Kolik z limitů jste vyčerpali, uvidíte na
+  <https://aistudio.google.com/rate-limit>. Limity se počítají pro celý
+  projekt v AI Studiu, ne pro jednotlivý klíč, takže založení dalšího klíče ve
+  stejném projektu nepomůže.
+
+#### Změna modelu
+
+1. V panelu *Notebook Intelligence* klikněte na ozubené kolo a v *NBI
+   Settings* zůstaňte v části *General* (stejné místo jako při vkládání klíče
+   v části 2 výše).
+2. V části *Chat model* přepište v poli *Model* název modelu, například
+   `gemini-3.1-flash-lite` na `gemini-3.5-flash-lite`. Změna platí hned,
+   tlačítko pro uložení tu není. Pole *Provider*, *API key* a *Base URL*
+   neměňte.
+3. Nahoře u *Chat model provider* by mělo svítit zelené *OK* s názvem nového
+   modelu.
+
+Název se píše přesně, malými písmeny a bez předpony (ne `gemini/...` ani
+`models/...`). Nový model se použije v chatu, v Chatbooku i v AI pomocníkovi
+v zápisníku.
+
+Vaše volba se uloží do `~/.jupyter/nbi/config.json` a má přednost před
+výchozím nastavením serveru. Až přetížení odezní, můžete se vrátit
+k výchozímu `gemini-3.1-flash-lite`.
+
+#### Z jakých modelů vybírat
+
+Stav k prosinci 2026:
+
+| model | poznámka |
+|---|---|
+| `gemini-3.1-flash-lite` | výchozí, ověřeno, funguje |
+| `gemini-3.5-flash-lite` | novější, funguje, občas bývá přetížený (`503`) |
+
+Modely s *flash-lite* v názvu jsou rychlé a na bezplatné úrovni mají
+nejvyšší limity, pro práci v zápisníku stačí. Modely jen s *flash* (např.
+`gemini-3.6-flash`) jsou schopnější, ale mají přísnější limity a s naším
+serverem nejsou vyzkoušené. Modely s *preview* v názvu Google po čase ruší
+bez náhrady, proto volte raději modely bez této přípony.
+
+#### Kde najít aktuální názvy
+
+Google modely průběžně přidává a staré vypíná. Pokud tento návod zastará,
+aktuální stav najdete zde:
+
+* <https://aistudio.google.com/docs/models>: seznam modelů. Přesný název pro
+  pole *Model* je u každého modelu uvedený jako *Model code*. Hledejte modely
+  označené *Stable*, ne *Preview* nebo *Deprecated*.
+* <https://aistudio.google.com/rate-limit>: limity bezplatné úrovně pro
+  jednotlivé modely u vašeho klíče a kolik z nich jste už vyčerpali (po
+  přihlášení stejným účtem, se kterým jste vytvořili klíč).
+* <https://aistudio.google.com>: v Google AI Studiu si můžete model vybrat
+  a rovnou vyzkoušet, jestli odpovídá, než ho nastavíte v Jupyteru.
 
 ## Admin
 
