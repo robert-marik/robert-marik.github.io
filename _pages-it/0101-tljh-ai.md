@@ -39,6 +39,7 @@ uživatel si jen vytvoří a vloží vlastní API klíč.
 * Hláška *You have reached a rate limit* → [Vyčerpaný limit](#rate-limit)
 * Změnit model → [Změna modelu](#zmena-modelu)
 * Nemám soukromý účet Google → [Jiný poskytovatel](#jiny-poskytovatel)
+* Chci AI použít ve výuce → [Výuka a licenční podmínky](#vyuka)
 * Spravuji server → [Admin](#admin)
 
 **Celý obsah**
@@ -51,6 +52,7 @@ uživatel si jen vytvoří a vloží vlastní API klíč.
   5. [AI pomocník v obyčejném zápisníku](#zapisnik)
   6. [Když AI neodpovídá](#problemy) ([rate limit](#rate-limit), [změna modelu](#zmena-modelu), [aktuální názvy modelů](#nazvy-modelu))
   7. [Jiný poskytovatel místo Gemini](#jiny-poskytovatel)
+  8. [Výuka a licenční podmínky](#vyuka)
 * [Admin](#admin)
 
 ## User
@@ -415,14 +417,15 @@ Bezplatné služby (stav k prosinci 2026):
 
 | služba | Base URL | Model (příklad) | podmínky |
 |---|---|---|---|
-| [e-INFRA CZ](https://docs.cerit.io/en/docs/ai-as-a-service/ai-api) | `https://llm.ai.e-infra.cz/v1` | `qwen3.8-27b`, `gpt-oss-120b` | zdarma, účet u e-INFRA mají všichni studenti a akademici českých vysokých škol, jen pro výzkum a závěrečné práce |
+| [e-INFRA CZ](https://docs.cerit.io/en/docs/ai-as-a-service/ai-api) | `https://llm.ai.e-infra.cz/v1` | `qwen3.8-27b`, `gpt-oss-120b` | zdarma, účet si mohou zřídit všichni studenti a akademici českých vysokých škol, jen pro výzkum a závěrečné práce |
 | [Groq](https://console.groq.com/docs/rate-limits) | `https://api.groq.com/openai/v1` | `openai/gpt-oss-120b` | bezplatný plán, 30 dotazů za minutu a 1000 za den |
 | [OpenRouter](https://openrouter.ai/docs/faq) | `https://openrouter.ai/api/v1` | `openrouter/free` nebo model s příponou `:free` | 50 dotazů za den zdarma |
 
 * **e-INFRA CZ** je česká akademická infrastruktura a modely běží na jejích
   serverech v ČR. Potřebujete [účet
-  MetaCentrum](https://www.metacentrum.cz/cs/VO/index.html), který
-  mohou získat zaměstnanci a studenti českých vysokých škol. Klíč vytvoříte
+  MetaCentrum](https://www.metacentrum.cz/cs/VO/index.html). Nárok na něj
+  mají zaměstnanci a studenti českých vysokých škol, ale účet nevzniká
+  automaticky, je potřeba o něj zažádat. Klíč vytvoříte
   na <https://chat.ai.e-infra.cz> v *Nastavení → Účet → API klíče*. Služba je
   určená pro výzkum a závěrečné práce, **ne pro výuku**. Najednou zpracuje
   nejvýš 4 dotazy. Neposílejte do ní osobní ani citlivá data. Aktuální názvy
@@ -435,6 +438,15 @@ Bezplatné služby (stav k prosinci 2026):
   `:free`, jejich seznam je na <https://openrouter.ai/models?max_price=0>.
   Model `openrouter/free` vybere některý bezplatný model sám.
 
+**GitHub Copilot** funguje jinak než služby v tabulce. Nepoužívá API klíč,
+ale přihlášení účtem GitHub. V *NBI Settings → General → Chat model*
+zvolte *Provider* *GitHub Copilot* a přihlaste se podle pokynů: na stránce
+GitHubu zadáte kód, který vám Notebook Intelligence zobrazí. Ověření studenti
+a učitelé mají Copilot zdarma přes [GitHub
+Education](https://education.github.com), ostatní mohou použít omezený plán
+Copilot Free. Podmínky pro výuku jsou v části [Výuka a licenční
+podmínky](#vyuka).
+
 Bezplatné modely jiných služeb nejsou s naším serverem vyzkoušené. Chat
 v režimu *Ask* by měl fungovat. Režim *Agent* a Chatbook ale potřebují, aby
 model uměl volat nástroje, a to slabší modely nemusí zvládat.
@@ -443,6 +455,47 @@ Do *NBI Settings* se vejde jen jeden klíč najednou. Ostatní klíče si uložt
 bezpečně mimo zápisníky. Návrat ke Gemini: *Model* `gemini-3.1-flash-lite`,
 *Base URL* `https://generativelanguage.googleapis.com/v1beta/openai/` a do
 *API key* klíč z Google AI Studia.
+
+### 8. Výuka a licenční podmínky {#vyuka}
+
+Bezplatné služby mají v podmínkách omezení, která se týkají i výuky. Stav
+k prosinci 2026 (nejde o právní stanovisko, podmínky se mění):
+
+| služba | výuka | trénuje na dotazech | věk |
+|---|---|---|---|
+| Groq | výslovně nezakázaná | ne, smlouva to zakazuje | 18+ |
+| GitHub Copilot (bez API klíče, přihlášení účtem GitHub) | výslovně nezakázaná | ano, pokud to student nevypne | 13+ |
+| Gemini (zdarma) | sporné, viz níže | v EU ne | 18+ |
+| OpenRouter (`:free`) | výslovně nezakázaná | u části modelů ano | 18+ |
+| e-INFRA CZ | **zakázaná** | ne | – |
+
+* **Groq** vychází pro výuku nejlépe. Podle [smlouvy](https://console.groq.com/docs/legal/services-agreement)
+  nesmí vstupy ani výstupy používat k trénování modelů, a to ani v bezplatném
+  plánu. Pro EU je k dispozici smlouva o zpracování dat. Data se ale ukládají
+  v USA a služba je podle smlouvy „not for consumer use“.
+* **Gemini zdarma**: [podmínky](https://ai.google.dev/gemini-api/terms)
+  říkají, že aplikace zpřístupněné uživatelům v EU smí používat jen placené
+  služby, a API je určené pro profesní použití, ne pro spotřebitele. Zda to
+  dopadá na studenta s vlastním klíčem na našem serveru, není jednoznačné.
+* **GitHub Copilot** nepoužívá API klíč, student se v Notebook Intelligence
+  přihlásí účtem GitHub. Ověření studenti a učitelé mají přes
+  [GitHub Education](https://education.github.com) Copilot zdarma. Na
+  interakcích Copilot trénuje, dokud to student nevypne v *Settings →
+  Privacy* na GitHubu.
+* **OpenRouter**: bezplatné modely mohou běžet u poskytovatelů, kteří na
+  dotazech trénují. Při použití vypněte trénování v nastavení soukromí účtu.
+* **e-INFRA CZ** je podle [pravidel](https://docs.cerit.io/en/docs/ai-as-a-service/introduction)
+  určená pro výzkum, ne pro výuku. Závěrečné práce se počítají jako výzkum.
+  S dotazem na jiné použití se lze obrátit na <k8s@cerit-sc.cz>.
+
+Pro všechny služby platí:
+
+* Každý student má vlastní účet a vlastní klíč. Sdílený klíč pro celou třídu
+  nebo více účtů jednoho člověka kvůli obcházení limitů podmínky porušují.
+* Do bezplatných služeb neposílejte osobní ani citlivá data.
+* Bez výhrad v souladu s podmínkami je jen placený přístup se smlouvou
+  uzavřenou za univerzitu, například Gemini přes univerzitní projekt v Google
+  Cloud s aktivní fakturací.
 
 ## Admin {#admin}
 
