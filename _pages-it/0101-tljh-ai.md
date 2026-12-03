@@ -488,15 +488,6 @@ k prosinci 2026 (nejde o právní stanovisko, podmínky se mění):
   určená pro výzkum, ne pro výuku. Závěrečné práce se počítají jako výzkum.
   S dotazem na jiné použití se lze obrátit na <k8s@cerit-sc.cz>.
 
-Pro všechny služby platí:
-
-* Každý student má vlastní účet a vlastní klíč. Sdílený klíč pro celou třídu
-  nebo více účtů jednoho člověka kvůli obcházení limitů podmínky porušují.
-* Do bezplatných služeb neposílejte osobní ani citlivá data.
-* Bez výhrad v souladu s podmínkami je jen placený přístup se smlouvou
-  uzavřenou za univerzitu, například Gemini přes univerzitní projekt v Google
-  Cloud s aktivní fakturací.
-
 ## Admin {#admin}
 
 ### Instalace Notebook Intelligence
