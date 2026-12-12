@@ -78,3 +78,6 @@ collections:
   pages-navody:
     output: true
     title: Návody a taháky
+  pages-old:
+    output: true
+    title: Legacy

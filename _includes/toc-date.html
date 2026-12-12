@@ -26,6 +26,8 @@
                 {% if collection.output %}
                     {% if collection.label == "posts" %}
                         {% assign reversed_posts = site[collection.label] | reverse %}
+                    {% elsif collection.label == "pages-it" or collection.label == "pages-old" %}
+                        {% assign reversed_posts = site[collection.label] | sort: "path" %}
                     {% else %}
                         {% assign reversed_posts = site[collection.label] %}
                     {% endif %}
