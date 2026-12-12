@@ -1,0 +1,36 @@
+---
+title: Nápověda k serveru jupyter.mendelu.cz
+author: Robert Mařík
+date: 2026-12-12
+layout: post
+permalink: tljh-napoveda
+---
+
+Krátká videa ukazují, jak na serveru
+[jupyter.mendelu.cz](https://jupyter.mendelu.cz) pracovat se zápisníky, s AI
+asistentem a jak odevzdávat domácí úlohy.
+
+## Práce v Jupyteru
+
+<iframe style="width:100%; aspect-ratio:16/9" src="https://www.youtube-nocookie.com/embed/hlnTEanA5ro" title="Práce v Jupyteru" frameborder="0" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+
+Video na YouTube: <https://youtu.be/hlnTEanA5ro>
+
+## AI asistent
+
+<iframe style="width:100%; aspect-ratio:16/9" src="https://www.youtube-nocookie.com/embed/4JV8jkmK5J0" title="AI asistent v Jupyteru" frameborder="0" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+
+Video na YouTube: <https://youtu.be/4JV8jkmK5J0>.
+Jak si AI asistenta zprovoznit, je v [podrobném návodu](../tljh-ai).
+
+## Odevzdávání domácích úloh
+
+<iframe style="width:100%; aspect-ratio:16/9" src="https://www.youtube-nocookie.com/embed/V3ncenCcy74" title="Odevzdávání domácích úloh" frameborder="0" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+
+Video na YouTube: <https://youtu.be/V3ncenCcy74>
+
+## Další informace
+
+* [AI asistent na serveru](../tljh-ai): zprovoznění, API klíč, použití.
+* [Dochází paměť na serveru](../tljh-pamet): co dělat, když spadne kernel nebo
+  se zápisník nespustí.
