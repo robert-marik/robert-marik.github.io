@@ -34,12 +34,15 @@ Jak si AI asistenta zprovoznit, je v [podrobném návodu](../tljh-ai).
 
 <iframe style="width:100%; aspect-ratio:16/9" src="https://www.youtube-nocookie.com/embed/V3ncenCcy74" title="Odevzdávání domácích úloh" frameborder="0" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
 
-Video na YouTube: <https://youtu.be/V3ncenCcy74>
+Video na YouTube: <https://youtu.be/V3ncenCcy74>.
+Postup pro studenty i učitele se snímky je na stránce [Odevzdávání prací a hodnocení](../jupyterlab-odevzdavani).
 
 ## Další informace
 
 * [Ovládání zápisníku v JupyterLabu](../jupyterlab-zapisnik): režimy, buňky, klávesové
   zkratky a tahák.
+* [Odevzdávání prací a hodnocení](../jupyterlab-odevzdavani): odevzdání, komentáře učitele, vrácení
+  a uznání, správa tříd.
 * [AI asistent na serveru](../tljh-ai): zprovoznění, API klíč, použití.
 * [Dochází paměť na serveru](../tljh-pamet): co dělat, když spadne kernel nebo
   se zápisník nespustí.

@@ -1,0 +1,194 @@
+---
+title: Odevzdávání prací a hodnocení v JupyterLabu
+author: Robert Mařík
+date: 2026-12-13
+layout: post
+permalink: jupyterlab-odevzdavani
+lightbox: true
+---
+
+<style>
+kbd {display:inline-block; min-width:1.4em; padding:1px 6px; border:1px solid #999; border-bottom-width:2px;
+     border-radius:4px; background:#f7f7f7; font:0.9em/1.3 monospace; text-align:center; white-space:nowrap;}
+.markdown-section table {display:table; width:100%;}
+.markdown-section table td:first-child {white-space:nowrap; width:1%;}
+.pozor {border-left:5px solid #e8790a; background:#fdf3e7; padding:10px 16px; margin:16px 0;}
+.pozor p {margin:6px 0;}
+.markdown-section a[data-lightbox] img {max-width:100%; border:1px solid #ddd; margin:6px 0;}
+@media (max-width: 700px) {
+  .markdown-section table {display:block; overflow-x:auto;}
+  .markdown-section table td:first-child {white-space:normal;}
+}
+</style>
+
+Na serveru [jupyter.mendelu.cz](https://jupyter.mendelu.cz) se seminární práce (zápisníky) odevzdávají
+přímo v JupyterLabu, bez posílání souborů e-mailem. Student práci odevzdá, učitel do ní vloží komentáře
+a vrátí ji k přepracování, nebo ji uzná. Všechno je v menu **MENDELU**. Odevzdat jde zápisník v Pythonu, v R
+i Chatbook.
+
+Celý postup je ve videu (4,5 minuty, kapitoly jsou v popisu na YouTube):
+
+<iframe style="width:100%; aspect-ratio:16/9" src="https://www.youtube-nocookie.com/embed/V3ncenCcy74" title="Odevzdávání domácích úloh" frameborder="0" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+
+Video na YouTube: <https://youtu.be/V3ncenCcy74>
+
+# Jak to funguje
+
+1. **Student odevzdá** zápisník k úkolu (MENDELU → Odevzdat…).
+2. **Učitel ho ohodnotí**: do zápisníku vloží komentáře a práci **vrátí k přepracování**, nebo ji **uzná**.
+3. Vrácenou práci student opraví a odevzdá znovu. Kolečko se opakuje, dokud učitel práci neuzná.
+
+Každá odevzdaná i vrácená verze se archivuje, nic se nepřepisuje. Po každém kroku přijde e-mail: učiteli
+o odevzdání, studentovi potvrzení a potom zpráva o vrácení nebo uznání.
+
+| Stav u studenta | Stav u učitele | Co to znamená |
+|---|---|---|
+| *neodevzdáno* | – | zatím nic neodevzdáno |
+| *čeká na učitele* | *k hodnocení* | odevzdáno, na tahu je učitel |
+| *k přepracování* | *u studenta* | vráceno s komentáři, na tahu je student |
+| *splněno* | *splněno* | uznáno, další odevzdání už nejde |
+
+**Termín** nic neblokuje. Odevzdat jde i po něm, učitel jen v přehledu uvidí, že práce přišla *pozdě*.
+
+# Student
+
+## Odevzdání
+
+Otevřete zápisník a zvolte **MENDELU → Odevzdat…**. V nabídce vyberte úkol (u něj je termín a stav),
+případně připište poznámku pro učitele a potvrďte **Odevzdat**.
+
+{% include lightbox.html file="odevzdani_odevzdat.png" %}
+
+* Odevzdá se aktuální stav zápisníku, **i s neuloženými změnami**.
+* Úkoly vám zadal učitel. Když v nabídce žádný není, nejste zapsaní ve třídě: napište vyučujícímu.
+* **Spletli jste se?** Dokud učitel práci nevyřídí, odevzdejte znovu. Nová verze nahradí čekající
+  (v nabídce je u úkolu „nahradí odevzdanou verzi N“).
+
+<div class="pozor" markdown="1">
+**Před odevzdáním** spusťte celý zápisník odshora: ⏩ v liště zápisníku (Kernel → Restart Kernel and Run All
+Cells). Učitel uvidí výsledky tak, jak jsou v zápisníku uložené. Proč na tom záleží, je na stránce
+[Ovládání zápisníku](../jupyterlab-zapisnik).
+</div>
+
+## Přehled a vrácená práce
+
+**MENDELU → Odevzdání** ukáže vaše úkoly se stavem a termínem. Vrácená práce má stav *k přepracování*
+a tlačítko **Otevřít s komentáři**: otevře se kopie zápisníku, ve které jsou komentáře učitele ve žlutých
+rámečcích pod buňkami, kterých se týkají.
+
+{% include lightbox.html file="odevzdani_prehled-student.png" %}
+
+Komentáře učitele jsou zamčené, upravit ani smazat je nejde. Opravte zápisník a znovu zvolte
+**MENDELU → Odevzdat…**: třída a úkol už jsou předvybrané.
+
+<div class="pozor" markdown="1">
+**Opravujte vrácenou verzi** (Otevřít s komentáři), ne svůj původní soubor. Komentáře učitele tak zůstanou
+u oprav a učitel snadno uvidí, co jste změnili. Když odevzdáváte jiný soubor, JupyterLab vás upozorní
+a nabídne **Otevřít vrácenou**.
+</div>
+
+## Verze a komentáře
+
+Tlačítko **Verze a komentáře** ukáže všechny verze úkolu s celkovými komentáři učitele:
+
+{% include lightbox.html file="odevzdani_verze.png" %}
+
+| Tlačítko | Co udělá |
+|---|---|
+| **Otevřít** | kopie poslední verze k úpravám (jen dokud úkol není uznaný) |
+| **Zobrazit** | starší verze, jen pro čtení |
+| **Porovnat s předchozí** | v nové záložce ukáže, co se mezi verzemi změnilo (buňky i výstupy) |
+
+# Učitel
+
+Položky pro učitele uvidíte v menu MENDELU, jakmile jste učitelem některé třídy (po obnovení stránky).
+
+## Přehled odevzdání
+
+**MENDELU → Odevzdání**: nahoře je fronta **Čeká na hodnocení**, od nejstaršího odevzdání. Pod ní je pro
+každou třídu tabulka studenti × úkoly se stavem. Čas a číslo verze se ukážou po najetí myší na stav,
+klik na buňku ukáže všechny verze.
+
+{% include lightbox.html file="odevzdani_prehled-ucitel.png" %}
+
+| Tlačítko | Co udělá |
+|---|---|
+| **Hodnotit** | otevře odevzdaný zápisník k hodnocení |
+| **Verze** | historie odevzdání a komentářů |
+| **Uznat bez komentářů** | uzná práci rovnou, bez otevírání (můžete připsat celkový komentář) |
+| **Stáhnout CSV** | stav a datum ke každému úkolu, otevře se přímo v Excelu |
+| **Upravit třídu** | úkoly, termíny a seznam studentů (níže) |
+
+⚠ u jména studenta znamená, že nemá účet nebo e-mail. Podrobnosti ukáže bublina po najetí myší.
+
+## Hodnocení
+
+Po **Hodnotit** se otevře kopie zápisníku. V liště je jméno studenta, úkol a verze a tlačítka
+**💬 Komentář**, **↩ Vrátit…** a **✓ Uznat…** (totéž je v menu MENDELU).
+
+{% include lightbox.html file="odevzdani_hodnoceni.png" %}
+
+1. Klikněte na buňku, pod kterou má být komentář, a stiskněte **💬 Komentář**. Vznikne žlutá buňka
+   s vaším jménem. Napište text a dejte <kbd>Shift</kbd>+<kbd>Enter</kbd>.
+2. Takto okomentujte všechno potřebné. Buňky studenta jsou zamčené: spustit je jde, upravit ani smazat ne.
+3. Stiskněte **↩ Vrátit…** (k přepracování), nebo **✓ Uznat…** (splněno) a napište celkový komentář.
+   Přijde studentovi e-mailem.
+
+{% include lightbox.html file="odevzdani_vratit.png" %}
+
+Zápisník s komentáři se uloží jako nová verze a vaše kopie se zavře. Hláška nabídne **Hodnotit další**:
+přednostně stejný úkol u dalšího studenta, jinak nejstarší čekající práci.
+
+<div class="pozor" markdown="1">
+**Komentář vkládejte jen tlačítkem 💬 Komentář** (nebo MENDELU → Vložit komentář učitele). Ručně přidaná
+markdown buňka komentář není: není žlutá a student ji může změnit.
+
+**Chatbook v kopii k hodnocení nespouštějte.** Buňky s promptem by se znovu ptaly AI, kód i výsledek se
+mohou lišit od studentových a s vrácením by se uložily. Kód, který u studenta běžel, ukáže
+**Porovnat s předchozí** nebo paleta příkazů (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>) → Show generated code.
+</div>
+
+**Další situace:**
+
+* **Uznaný úkol znovu otevřít:** ve verzích úkolu **Vrátit znovu k přepracování…**. Student dostane
+  poslední verzi zpět, s komentářem e-mailem.
+* **Více učitelů ve třídě:** práci vyřídí kterýkoli z nich, ale jen jednou. Když ji mezitím vyřídil
+  kolega, dozvíte se to.
+* **Student mezitím odevzdal novou verzi:** vrácení i uznání se odmítne. Novou verzi otevřete z přehledu.
+
+## Správa tříd
+
+**MENDELU → Správa tříd** (nebo **Upravit třídu** v přehledu). Třídu založí a učitele určí správce serveru,
+učitel třídy pak sám mění název, úkoly a studenty. Změny platí hned.
+
+{% include lightbox.html file="odevzdani_trida.png" %}
+
+* **Úkoly**: název, nepovinný termín (datum, případně čas) a odkaz na zadání, který student uvidí u úkolu.
+  Pořadí úkolů je pořadí sloupců v přehledu.
+* **Studenti**: jména účtů nebo e-maily, jakkoli oddělené. Stačí vložit export ze studijní agendy UIS.
+  Po uložení editor vypíše, kdo ještě nemá účet nebo e-mail.
+* **E-maily**: bez zaškrtnutí nechodí učitelům e-mail o každém odevzdání, stačí fronta v přehledu.
+* Úkol, který už má odevzdání, nejde přejmenovat. Odebrat ho jde: zmizí z přehledů, archiv zůstane.
+
+# Tahák
+
+| Kdo | Menu / tlačítko | Co udělá |
+|---|---|---|
+| student | MENDELU → Odevzdat… | odevzdá otevřený zápisník k vybranému úkolu |
+| student | MENDELU → Odevzdání | úkoly se stavem, vrácené nahoře |
+| student | Otevřít s komentáři | vrácená verze k opravě |
+| oba | Verze a komentáře | všechny verze, Zobrazit, Porovnat s předchozí |
+| učitel | MENDELU → Odevzdání | fronta Čeká na hodnocení a tabulka třídy |
+| učitel | Hodnotit | otevře práci k hodnocení |
+| učitel | 💬 Komentář | žlutý komentář pod vybranou buňku |
+| učitel | ↩ Vrátit… · ✓ Uznat… | vrátí k přepracování / uzná, s celkovým komentářem |
+| učitel | MENDELU → Správa tříd | úkoly, termíny, studenti |
+
+# Další informace
+
+* [Nápověda k serveru jupyter.mendelu.cz](../tljh-napoveda): videa o práci v Jupyteru, AI asistentovi
+  a odevzdávání úloh.
+* [Ovládání zápisníku v JupyterLabu](../jupyterlab-zapisnik): režimy, buňky, klávesové zkratky a tahák.
+* Založení třídy nebo potíže s odevzdáváním: <marik@mendelu.cz>.
+
+> **⚠️ Poznámka:** Tento návod vygenerovala umělá inteligence, zcela nebo s mým menším přispěním. Příkazy a postupy byly následně zkontrolovány a ověřeny.
