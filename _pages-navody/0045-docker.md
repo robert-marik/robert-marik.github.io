@@ -380,3 +380,5 @@ Týdenní úklid nepoužívaných objektů starších 7 dní přes cron
 | úplně všechno | smazat `/var/lib/docker` a `/var/lib/containerd` |
 
 Související návod: [Python v Dockeru](/navody/docker-micromamba).
+
+> **⚠️ Poznámka:** Tento návod vygenerovala umělá inteligence, zcela nebo s mým menším přispěním. Příkazy a postupy byly následně zkontrolovány a ověřeny.

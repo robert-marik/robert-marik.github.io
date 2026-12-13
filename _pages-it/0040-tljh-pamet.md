@@ -74,4 +74,4 @@ z 616 MB na 257 MB.
   uložený, ale před další prací v něm musíte znovu spustit buňky.
 * Tlačítko *Shut Down All* vypne všechny kernely, i ten v otevřeném zápisníku.
 
-> **⚠️ Poznámka:** Tento dokument byl vygenerován umělou inteligencí. Příkazy a postupy byly následně zkontrolovány a ověřeny.
+> **⚠️ Poznámka:** Tento návod vygenerovala umělá inteligence, zcela nebo s mým menším přispěním. Příkazy a postupy byly následně zkontrolovány a ověřeny.

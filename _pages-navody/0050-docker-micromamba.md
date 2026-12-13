@@ -212,3 +212,5 @@ pomocí namespaces a cgroups.
 * Image micromamba-docker: <https://micromamba-docker.readthedocs.io/>
 * Docker Compose: <https://docs.docker.com/compose/>
 * Alternativa bez condy: [uv – správce Pythonu a projektů](/navody/uv)
+
+> **⚠️ Poznámka:** Tento návod vygenerovala umělá inteligence, zcela nebo s mým menším přispěním. Příkazy a postupy byly následně zkontrolovány a ověřeny.

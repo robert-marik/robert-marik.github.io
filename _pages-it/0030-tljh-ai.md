@@ -514,4 +514,4 @@ uživatelům zakázat proměnnou prostředí
 `NBI_CHATBOOK_MAX_EXECUTION_MODE=always-confirm`.
 
 
-> **⚠️ Poznámka:** Tento dokument byl vygenerován umělou inteligencí. Příkazy a postupy byly následně zkontrolovány a ověřeny. 
+> **⚠️ Poznámka:** Tento návod vygenerovala umělá inteligence, zcela nebo s mým menším přispěním. Příkazy a postupy byly následně zkontrolovány a ověřeny.

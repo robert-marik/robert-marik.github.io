@@ -30,8 +30,8 @@ jako referenční přehled příkazů s vysvětlením.
 
 ## Poznámka ke vzniku
 
-Návody vznikly s pomocí umělé inteligence (Claude), byly letecky zkontrolovány
-a upraveny. Nástroje se vyvíjejí, proto si příkazy před použitím na
-produkčním systému ověřte v dokumentaci nebo pomocí `--help` a `man`.
+Návody vygenerovala umělá inteligence, zcela nebo s mým menším přispěním.
+Příkazy a postupy byly následně zkontrolovány a ověřeny. Nástroje se vyvíjejí,
+proto si příkazy před použitím na produkčním systému ověřte v dokumentaci nebo pomocí `--help` a `man`.
 
 Související stránky: [Příkazy pro Linux](/bash), [Python](/python).

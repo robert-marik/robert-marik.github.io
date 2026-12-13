@@ -36,3 +36,5 @@ Video na YouTube: <https://youtu.be/V3ncenCcy74>
 * [AI asistent na serveru](../tljh-ai): zprovoznění, API klíč, použití.
 * [Dochází paměť na serveru](../tljh-pamet): co dělat, když spadne kernel nebo
   se zápisník nespustí.
+
+> **⚠️ Poznámka:** Tento návod vygenerovala umělá inteligence, zcela nebo s mým menším přispěním. Příkazy a postupy byly následně zkontrolovány a ověřeny.

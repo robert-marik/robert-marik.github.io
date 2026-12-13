@@ -185,3 +185,5 @@ zápisník odshora dolů. Když si nejste jistí výsledky, udělejte to. Před 
 * [Nápověda k serveru jupyter.mendelu.cz](../tljh-napoveda): videa o práci v Jupyteru, AI asistentovi
   a odevzdávání úloh.
 * [Dochází paměť na serveru](../tljh-pamet): co dělat, když spadne kernel nebo se zápisník nespustí.
+
+> **⚠️ Poznámka:** Tento návod vygenerovala umělá inteligence, zcela nebo s mým menším přispěním. Příkazy a postupy byly následně zkontrolovány a ověřeny.

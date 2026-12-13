@@ -230,3 +230,5 @@ sudo fail2ban-regex systemd-journal /etc/fail2ban/filter.d/sshd.conf
 * Projekt a dokumentace: <https://github.com/fail2ban/fail2ban>
 * Manuálové stránky: `man jail.conf`, `man fail2ban-client`, `man fail2ban-regex`
 * Související návod: [SSH – správa klíčů a připojení](/navody/ssh)
+
+> **⚠️ Poznámka:** Tento návod vygenerovala umělá inteligence, zcela nebo s mým menším přispěním. Příkazy a postupy byly následně zkontrolovány a ověřeny.
