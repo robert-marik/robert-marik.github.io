@@ -1,6 +1,7 @@
 
 .book-body {
     overflow-y: scroll;
+    scroll-padding-top: 50px;  /* GitBook dává obsahu fokus a na úzkém okně ho tím odroluje pod pevnou lištu */
 }
 
 .book-body .book-header {
