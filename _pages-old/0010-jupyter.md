@@ -18,6 +18,11 @@ h2 {clear:both;}
 </style>
 
 
+<div style="border-left:5px solid #e8790a; background:#fdf3e7; padding:10px 16px; margin:16px 0;">
+<b>Zastaralé.</b> Tato stránka popisuje klasický Jupyter Notebook. Pro JupyterLab (server
+jupyter.mendelu.cz) viz <a href="../jupyterlab-zapisnik">Ovládání zápisníku v JupyterLabu</a>.
+</div>
+
 <div class="prispevky">
 
 Se zápisníky Jupyter máte po ruce to nejlepší pro zpracování a

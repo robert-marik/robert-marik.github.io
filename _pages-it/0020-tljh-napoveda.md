@@ -31,6 +31,8 @@ Video na YouTube: <https://youtu.be/V3ncenCcy74>
 
 ## Další informace
 
+* [Ovládání zápisníku v JupyterLabu](../jupyterlab-zapisnik): režimy, buňky, klávesové
+  zkratky a tahák.
 * [AI asistent na serveru](../tljh-ai): zprovoznění, API klíč, použití.
 * [Dochází paměť na serveru](../tljh-pamet): co dělat, když spadne kernel nebo
   se zápisník nespustí.
