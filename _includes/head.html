@@ -67,3 +67,11 @@
     {%- endif -%}
 
 {%- endif -%}
+
+<!-- vložená stránka (nápověda v panelu JupyterLabu): bez levého obsahu webu -->
+<script>if (window.top !== window.self) document.documentElement.classList.add('vlozeno');</script>
+<style>
+.vlozeno .book-summary, .vlozeno .book-header .btn:has(.fa-align-justify) {display:none}
+.vlozeno .book .book-body {left:0 !important; transform:none !important}
+.vlozeno .book .book-body .book-header {width:100% !important}
+</style>
