@@ -4,6 +4,7 @@ author: Robert Mařík
 date: 2026-12-13
 layout: post
 permalink: jupyterlab-zapisnik
+lightbox: true
 ---
 
 <style>
@@ -13,6 +14,7 @@ kbd {display:inline-block; min-width:1.4em; padding:1px 6px; border:1px solid #9
 .markdown-section table td:first-child {white-space:nowrap; width:1%;}
 .pozor {border-left:5px solid #e8790a; background:#fdf3e7; padding:10px 16px; margin:16px 0;}
 .pozor p {margin:6px 0;}
+.markdown-section a[data-lightbox] img {max-width:100%; border:1px solid #ddd; margin:6px 0;}
 @media (max-width: 700px) {
   .markdown-section table {display:block; overflow-x:auto;}
   .markdown-section table td:first-child {white-space:normal;}
@@ -26,9 +28,20 @@ Stručný přehled ovládání zápisníku (notebooku) v JupyterLabu, jak ho pou
 Zápisník se skládá z **buněk**. Buňka s kódem se spustí a pod ní se objeví výsledek. Buňka typu
 **Markdown** obsahuje text, nadpisy a vzorce v LaTeXu.
 
+{% include lightbox.html file="jupyterlab_okno.png" %}
+
+V liště zápisníku jsou nejčastější příkazy jako ikony:
+
+{% include lightbox.html file="jupyterlab_lista.png" %}
+
+1 uložit · 2 nová buňka pod vybranou · 3 vyjmout · 4 kopírovat · 5 vložit buňku · 6 spustit buňku a přejít na další ·
+7 přerušit výpočet · 8 restartovat kernel · 9 restartovat kernel a spustit celý zápisník · 10 typ buňky (Code, Markdown)
+
 # Dva režimy
 
 Všechno ostatní stojí na tom, že zápisník má dva režimy. Stejná klávesa dělá v každém z nich něco jiného.
+
+{% include lightbox.html file="jupyterlab_rezimy.png" %}
 
 | Režim | Jak ho poznáte | Jak se do něj dostanete |
 |---|---|---|
@@ -38,6 +51,8 @@ Všechno ostatní stojí na tom, že zápisník má dva režimy. Stejná kláves
 V příkazovém režimu se mezi buňkami pohybujete šipkami <kbd>↑</kbd> <kbd>↓</kbd>.
 
 # Spuštění buňky
+
+{% include lightbox.html file="jupyterlab_spusteni.png" %}
 
 | Klávesy | Co udělají |
 |---|---|
@@ -79,6 +94,8 @@ režimu stisknout <kbd>M</kbd> a buňku spustit znovu.
 
 # Psaní kódu (editační režim)
 
+{% include lightbox.html file="jupyterlab_doplnovani.png" %}
+
 | Klávesy | Co udělají |
 |---|---|
 | <kbd>Tab</kbd> za začátkem jména | nabídne celé jméno proměnné nebo funkce, šipkami vyberete, <kbd>Enter</kbd> vloží |
@@ -103,6 +120,8 @@ je přes <kbd>Tab</kbd>. Ušetříte psaní a hlavně překlepy.
 
 # Sbalení a rozbalení
 
+{% include lightbox.html file="jupyterlab_sbaleni.png" %}
+
 * **Modrý pruh** vlevo od kódu nebo od výstupu: klik ho sbalí, další klik rozbalí. Hodí se pro dlouhé výpisy.
 * **Šipka u nadpisu** v buňce Markdown sbalí celou kapitolu až po další nadpis stejné úrovně.
 * Všechny výstupy najednou: View → Collapse All Outputs, zpět View → Expand All Outputs.
@@ -117,6 +136,18 @@ je přes <kbd>Tab</kbd>. Ušetříte psaní a hlavně překlepy.
 | Edit → Clear Outputs of All Cells | smaže výstupy všech buněk (třeba před odevzdáním) |
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>H</kbd> | seznam všech klávesových zkratek |
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> | paleta příkazů: napište část názvu příkazu a vyberte ho |
+
+# Soubory a server
+
+{% include lightbox.html file="jupyterlab_soubory.png" %}
+
+* **Přejmenování, kopie, stažení:** pravé tlačítko myši na soubor v prohlížeči souborů vlevo → Rename,
+  Duplicate, Download. Otevřený zápisník stáhnete i přes File → Download. Přejmenovat ho jde také klikem
+  pravým tlačítkem na kartu zápisníku.
+* **Nový zápisník:** tlačítko **+** nad prohlížečem souborů otevře Launcher, v něm Notebook → Python 3.
+  Zápisník se vytvoří ve složce, která je zrovna otevřená v prohlížeči souborů.
+* **Server nereaguje nebo došla paměť:** File → Hub Control Panel → Stop My Server a potom Start My Server.
+  Víc na stránce [Dochází paměť na serveru](../tljh-pamet).
 
 # Pozor na pořadí spouštění
 
