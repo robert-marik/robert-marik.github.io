@@ -25,6 +25,12 @@ Stručný přehled ovládání zápisníku (notebooku) v JupyterLabu, jak ho pou
 [jupyter.mendelu.cz](https://jupyter.mendelu.cz). Zkratky platí pro JupyterLab 4. Na Macu místo
 <kbd>Ctrl</kbd> použijte <kbd>Cmd</kbd>.
 
+Všechno ze stránky je předvedené i ve videu (12 minut, kapitoly jsou v popisu na YouTube):
+
+<iframe style="width:100%; aspect-ratio:16/9" src="https://www.youtube-nocookie.com/embed/6B6TAgC7q0Y" title="Ovládání zápisníku v JupyterLabu" frameborder="0" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+
+Video na YouTube: <https://youtu.be/6B6TAgC7q0Y>
+
 Zápisník se skládá z **buněk**. Buňka s kódem se spustí a pod ní se objeví výsledek. Buňka typu
 **Markdown** obsahuje text, nadpisy a vzorce v LaTeXu.
 

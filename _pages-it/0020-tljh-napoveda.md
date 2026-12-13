@@ -16,6 +16,13 @@ asistentem a jak odevzdávat domácí úlohy.
 
 Video na YouTube: <https://youtu.be/hlnTEanA5ro>
 
+## Ovládání zápisníku
+
+<iframe style="width:100%; aspect-ratio:16/9" src="https://www.youtube-nocookie.com/embed/6B6TAgC7q0Y" title="Ovládání zápisníku v JupyterLabu" frameborder="0" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+
+Video na YouTube: <https://youtu.be/6B6TAgC7q0Y>.
+Klávesové zkratky a tahák jsou na stránce [Ovládání zápisníku v JupyterLabu](../jupyterlab-zapisnik).
+
 ## AI asistent
 
 <iframe style="width:100%; aspect-ratio:16/9" src="https://www.youtube-nocookie.com/embed/4JV8jkmK5J0" title="AI asistent v Jupyteru" frameborder="0" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
