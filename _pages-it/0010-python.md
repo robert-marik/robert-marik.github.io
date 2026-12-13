@@ -19,43 +19,61 @@ Python je někdy považován za programovací jazyk pro neprogramátory.
 Jedná se o jeden z nejvhodnějších nástrojů na analýzu dat, simulace,
 výpočty a vizualizace. Jaké jsou jeho důležité vlastnosti?
 
--   Je neinteraktivní. Autor zadá své představy a spustí výpočet.
-    Výpočet proběhne automaticky. Výhodou oproti interaktivní práci
-    nabízené některými softwarovými nástroji je transparentnost výpočtu.
-    I zpětně je jasné, co se ve kterém okamžiku počítalo. Další výhodou
-    je, že je možné úlohu spouštět automatizovaně nebo v cyklu nad
-    různými sadami vstupních dat. Obrovskou nevýhodou je mnohem delší
-    zaškolení na práci se systémem v porovnání s programy s grafickým
-    uživatelským prostředím. Pro vážnou práci však tuto nevýhodu
-    přebíjejí pozitivní faktory.
--   Je moderní. Proto je investice vložená do učení se jazyka Python
-    investicí do budoucna. V tomto jazyce pracují velké firmy (Google,
-    Facebook), jsou k dispozici moderní nástroje (strojové učení,
-    predikce časových řad).
--   Je široce rozšířený. Python je jeden z nejpoužívanějších
-    programovacích jazyků na světě. Pokud máte v Pythonu s něčím
-    problém, pravděpodobně měl stejný problém i někdo jiný, řešil tento
-    problém v diskusních fórech na internetu a řešení je dohledatelné v
-    příslušných diskusních fórech na Internetu. Například [dotaz na
-    spojování
+-   **Výpočet je zapsaný v kódu.** Autor zapíše postup jako sadu příkazů
+    a spustí výpočet. Výhodou oproti klikání v programech s grafickým
+    rozhraním je transparentnost: i zpětně je jasné, co se ve kterém
+    okamžiku počítalo. Úlohu je možné zopakovat s jinými daty nebo ji
+    spouštět automatizovaně v cyklu nad různými sadami vstupních dat.
+    Zápisník [Jupyter](/jupyterlab-zapisnik) navíc spojí kód, výsledky,
+    grafy a komentáře do jednoho dokumentu. Nevýhodou je delší zaškolení
+    v porovnání s programy s grafickým uživatelským prostředím. Pro
+    vážnou práci však tuto nevýhodu přebíjejí pozitivní faktory.
+-   **Je standardem pro práci s daty a umělou inteligenci.** V Pythonu
+    se analyzují data, programují simulace, trénují modely strojového
+    učení (scikit-learn, PyTorch) a propojují aplikace s jazykovými
+    modely. Investice do učení se jazyka Python se proto vyplatí i mimo
+    konkrétní předmět.
+-   **Je široce rozšířený, pomoc je snadno dostupná.** Python je jeden
+    z nejpoužívanějších programovacích jazyků na světě. Pokud máte v
+    Pythonu s něčím problém, pravděpodobně jej už řešil někdo jiný a
+    řešení je dohledatelné v diskusních fórech na internetu. Například
+    [dotaz na spojování
     seznamů](https://stackoverflow.com/questions/1720421/how-do-i-concatenate-two-lists-in-python).
     Je i řada blogových zápisků věnovaných různým problematikám,
     například [A Guide to Time Series Forecasting in
-    Python](https://builtin.com/data-science/time-series-forecasting-python)
--   Je snadno dostupný a free. Proto můžete Python používat bez
-    počáteční investice, ať již finanční (nákup programu) nebo časové
-    (instalace systému).
--   Je srozumitelný. Většina jeho programových konstrukcí je čitelnější
-    a bližší přirozenému jazyku, než ekvivalenty v jiných jazycích pro
-    numerické simulace (Matlab, Octave).
--   Python obsahuje knihovny. Nemusíte integrovat ručně, nemusíte ručně
-    řešit diferenciální rovnice. Vše důležité a používané je k dispozici
-    ve formě připravených knihoven. Programátor v podstatě skládá
-    skládačku z modulů a funkcí, které připravili experti. Je zvykem si
-    funkce knihoven osahat na jednoduchých úlohách, kdy výstup je možné
-    potvrdit i ručním výpočtem a ujistit se, že kód počítá to, co
-    opravdu chceme. Proto nějaké drobné počítání je součástí práce
-    výpočtáře, většinou se však jedná o jednoduché úlohy.
+    Python](https://builtin.com/data-science/time-series-forecasting-python).
+    Díky rozšířenosti jazyka umí kód v Pythonu dobře napsat, vysvětlit
+    i opravit [AI asistenti](/tljh-ai). Jejich výstupu je však nutné
+    rozumět a kontrolovat jej, viz poslední bod.
+-   **Je zdarma a open source.** Nemusíte kupovat licenci a svůj kód
+    můžete sdílet s kýmkoliv, kdo jej může hned spustit. Bez instalace
+    je možné pracovat v cloudu, viz [níže](#práce-v-pythonu).
+-   **Je čitelný.** Většina programových konstrukcí je blízká
+    přirozenému jazyku a povinné odsazování bloků vede k přehlednému
+    kódu.
+-   **Má knihovny téměř na vše.** Nemusíte integrovat ručně, nemusíte
+    ručně řešit diferenciální rovnice. Vše důležité a používané je k
+    dispozici ve formě knihoven, které se instalují jedním příkazem
+    (NumPy, SciPy, pandas, matplotlib, SymPy, scikit-learn, \...).
+    Programátor v podstatě skládá skládačku z modulů a funkcí, které
+    připravili experti. Je zvykem si funkce knihoven osahat na
+    jednoduchých úlohách, kdy výstup je možné potvrdit i ručním výpočtem
+    a ujistit se, že kód počítá to, co opravdu chceme. Proto nějaké
+    drobné počítání je součástí práce výpočtáře, většinou se však jedná
+    o jednoduché úlohy. Totéž platí pro kód od AI asistentů.
+
+Python ale není nejlepší volbou pro všechno:
+
+-   Čistý Python je pomalý. Rychlost dodávají knihovny napsané v C
+    (NumPy, SciPy) nebo překladače jako [Numba](https://numba.pydata.org/).
+    Výpočty je proto vhodné psát pomocí operací knihoven, ne
+    pomocí cyklů v Pythonu.
+-   Správa verzí Pythonu a balíčků umí potrápit. Pomůže správce projektů
+    [uv](/navody/uv).
+-   Pro klasickou statistiku a bioinformatiku je často pohodlnější
+    [R](https://www.r-project.org/), pro náročné numerické simulace
+    [Julia](https://julialang.org/). Na jednoduché tabulky stačí
+    tabulkový procesor.
 
 #### Práce v Pythonu
 
@@ -74,7 +92,8 @@ vašem lokálním PC.
     stáhnout na lokální PC (a optimálně stahovat i během práce)
     -   [JupyterHub na MENDELU](https://jupyter.mendelu.cz) bude
         pracovní prostředí pro studenty předmětu [Dynamické modely
-        populací](/pages/dmp).
+        populací](/pages/dmp). Viz [nápověda k serveru](/tljh-napoveda)
+        a [ovládání zápisníku](/jupyterlab-zapisnik).
     -   [Google Colab](https://colab.research.google.com) umožňuje
         pracovat s Pythonem v prostředí zápisníku Jupyter. Vyžaduje
         registraci u Googlu. Data se ukládají na Google Drive a je možné
@@ -93,17 +112,23 @@ vašem lokálním PC.
 -   Na lokálním PC. Musíte si vše nainstalovat na svůj počítač, ale
     nejste závislí na výkonu poskytnutého zprostředkovatelem služby ani
     na Internetovém připojení.
-    -   [Anaconda](https://www.anaconda.com/products/distribution)
-        obsahuje Jupyter notebook pro zápisníky kombinující text s
-        programovým kódem a editor Spyder pro psaní a ladění programů v
-        Pythonu. Toto je nainstalováno v učebně B46. Je to
-        nejpohodlnější cesta jak nainstalovat Python a nejčastěji
-        používané nástroje pro práci v Pythonu.
+    -   [Miniforge](https://conda-forge.org/download/) nainstaluje
+        Python a správce balíčků conda (mamba) s balíčky z komunitního
+        kanálu conda-forge. Další knihovny, Jupyter nebo Spyder se
+        doinstalují podle potřeby.
+    -   [uv](/navody/uv) je rychlý správce Pythonu, balíčků a projektů.
+        Hodí se, pokud chcete mít pro každý projekt vlastní prostředí.
     -   [Instalace
-        Pythonu](https://naucse.python.cz/lessons/beginners/install/),
-        pokud nepotřebujete instalovat celou Anacondu. Měli byste si
-        také nainstalovat nějaký editor usnadňující práci nebo nějaké
-        IDE (Visual Studio, Spyder, \...).
+        Pythonu](https://naucse.python.cz/lessons/beginners/install/)
+        z oficiálních zdrojů. Měli byste si také nainstalovat nějaký
+        editor usnadňující práci nebo nějaké IDE (VS Code, Spyder,
+        JupyterLab, \...).
+    -   [Anaconda](https://www.anaconda.com/download) obsahuje
+        najednou Python, Jupyter, editor Spyder a stovky knihoven.
+        Pozor, od roku 2024 vyžadují
+        licenční podmínky pro organizace nad 200 zaměstnanců placenou
+        licenci, a to i pro univerzity mimo výuku. Pro vlastní počítač
+        proto spíše použijte Miniforge nebo uv.
 
 #### Návody pro Python
 
@@ -113,9 +138,10 @@ Kdo má zkušenosti s programováním, stačí mu seznámit se se základní
 syntaxí a případné věci si dohledat za pochodu nebo okoukat na
 příkladech. Pro ostatní jsou plnohodnotné kurzy.
 
--   [Python Tutorial na w3schools](https://www.w3schools.com/python/) je
-    kurz na W3schools, největší autorita na poli vyučování IT
-    technologií
+-   [The Python Tutorial](https://docs.python.org/3/tutorial/),
+    oficiální úvod do jazyka
+-   [Python Tutorial na w3schools](https://www.w3schools.com/python/),
+    stručný kurz s příklady, které lze rovnou spouštět v prohlížeči
 -   [Nauč se Python!](https://naucse.python.cz/course/pyladies/), kurz v
     češtině
 
@@ -125,7 +151,7 @@ příkladech. Pro ostatní jsou plnohodnotné kurzy.
     matematika
 -   [Knihovna SciPy](https://scipy.org/), některé další algoritmy
     numerické matematiky
--   [Knihovna matoplotlib](https://matplotlib.org/), grafy a grafický
+-   [Knihovna matplotlib](https://matplotlib.org/), grafy a grafický
     výstup dat
 -   [Knihovna pandas](https://pandas.pydata.org/), analýza dat, práce s
     daty v tabulkách, vizualizace dat
@@ -137,9 +163,8 @@ Pythonu) nejsou v podstatě potřeba. Stačí pár klávesových zkratek
 (seznam dostupný přes menu v položce Help) a vše je intuitivní. Pokud by
 se však někdo chtěl rozkoukat\...
 
--   [Introduction to Jupyter
-    Notebooks](https://www.section.io/engineering-education/introduction-to-jupyter-notebooks/)
-    by Adith Bharadwaj
+-   [Ovládání zápisníku v JupyterLabu](/jupyterlab-zapisnik), režimy,
+    buňky, klávesové zkratky a tahák
 -   [Jupyter Notebook: An
     Introduction](https://realpython.com/jupyter-notebook-introduction/)
 -   [Quick introduction to Jupyter
