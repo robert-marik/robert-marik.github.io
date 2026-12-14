@@ -37,6 +37,18 @@ Jak si AI asistenta zprovoznit, je v [podrobném návodu](../tljh-ai).
 Video na YouTube: <https://youtu.be/V3ncenCcy74>.
 Postup pro studenty i učitele se snímky je na stránce [Odevzdávání prací a hodnocení](../jupyterlab-odevzdavani).
 
+## Složky odevzdani a sdilene
+
+Ve vašich souborech se mohou objevit dvě složky, které jste nezakládali. Každá slouží k něčemu jinému.
+
+* **`odevzdani`**: pracovní kopie odevzdaných a vrácených zápisníků. Odevzdané verze jsou v archivu na serveru,
+  kopie jsou jen pro vás. Složku můžete smazat, odevzdání se tím nezmění; ztratí se jen rozpracované a ještě
+  neodevzdané opravy. Podrobnosti na stránce [Odevzdávání prací a hodnocení](../jupyterlab-odevzdavani#slozka-odevzdani).
+* **`sdilene`**: vaše sdílené zápisníky (MENDELU → Sdílet…). Nejsou to kopie: složka vede přímo na místo, odkud
+  se zápisníky zobrazují na webu. Úprava souboru v ní hned změní sdílenou stránku a smazání podsložky zruší
+  sdílení (odkaz přestane fungovat). Složku založí server sám při každém spuštění. Kdyby chyběla a Sdílet…
+  hlásil chybu, zastavte a znovu spusťte server (File → Hub Control Panel → Stop My Server, Start My Server).
+
 ## Další informace
 
 * [Ovládání zápisníku v JupyterLabu](../jupyterlab-zapisnik): režimy, buňky, klávesové

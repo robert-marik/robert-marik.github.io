@@ -107,7 +107,7 @@ Tlačítko **Verze a komentáře** ukáže všechny verze úkolu s celkovými ko
 | **Porovnat s předchozí** | v nové záložce ukáže, co se mezi verzemi změnilo (buňky i výstupy) |
 
 Kopie se ukládají do složky `odevzdani` ve vašich souborech. Jejich úpravy odevzdanou verzi nezmění, učitel
-ji vidí z archivu. Opravenou kopii je potřeba odevzdat.
+ji vidí z archivu. Opravenou kopii je potřeba odevzdat. Více v části [Složka odevzdani](#slozka-odevzdani).
 
 # Učitel
 
@@ -185,6 +185,20 @@ učitel třídy pak sám mění název, úkoly a studenty. Změny platí hned.
   Po uložení editor vypíše, kdo ještě nemá účet nebo e-mail.
 * **E-maily**: bez zaškrtnutí nechodí učitelům e-mail o každém odevzdání, stačí fronta v přehledu.
 * Úkol, který už má odevzdání, nejde přejmenovat. Odebrat ho jde: zmizí z přehledů, archiv zůstane.
+
+# Složka odevzdani {#slozka-odevzdani}
+
+Složka `odevzdani` ve vašich souborech obsahuje jen **pracovní kopie**: vznikne sama, když poprvé otevřete
+kopii (Otevřít, Zobrazit, Porovnat s předchozí, Hodnotit), a uvnitř je podle třídy a úkolu. Odevzdané verze
+jsou v archivu na serveru, kam se ze svých souborů nedostanete. V domovské složce kopie leží proto, že JupyterLab
+umí otevřít a upravit jen vaše soubory.
+
+* Mít ji **nemusíte**. Složku i jednotlivé kopie můžete kdykoli smazat, odevzdání ani archiv se tím nezmění.
+  Při dalším Otevřít se kopie stáhne z archivu znovu.
+* Ztratí se jen rozpracovaná práce, která ještě nebyla odeslaná: u učitele komentáře v kopii, kterou ještě
+  nevrátil, u studenta opravy ve vrácené kopii, kterou ještě neodevzdal.
+* Úpravy kopií se učitele ani studenta nijak netýkají, dokud kopii neodevzdáte (student) nebo nevrátíte či
+  neuznáte (učitel).
 
 # Tahák
 
