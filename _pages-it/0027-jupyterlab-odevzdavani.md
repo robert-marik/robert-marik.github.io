@@ -64,6 +64,8 @@ případně připište poznámku pro učitele a potvrďte **Odevzdat**.
 {% include lightbox.html file="odevzdani_odevzdat.png" %}
 
 * Odevzdá se aktuální stav zápisníku, **i s neuloženými změnami**.
+* **Chatbook** odevzdejte přepnutý na prompty. Když je tlačítkem ⇆ přepnutý na kód, odevzdání nepůjde:
+  přepněte ho ⇆ zpět a odevzdejte znovu. Učitel hodnotí vaše prompty, kód, který běžel, vidí i tak.
 * Úkoly vám zadal učitel. Když v nabídce žádný není, nejste zapsaní ve třídě: napište vyučujícímu.
 * **Spletli jste se?** Odevzdanou práci už nejde vyměnit ani opravit, ani přes soubory. Napište učiteli,
   vrátí vám ji k přepracování a pak odevzdáte opravenou verzi. Úkol, který čeká na učitele, v nabídce
@@ -159,6 +161,8 @@ markdown buňka komentář není: není žlutá a student ji může změnit.
 **Chatbook v kopii k hodnocení nespouštějte.** Buňky s promptem by se znovu ptaly AI, kód i výsledek se
 mohou lišit od studentových a s vrácením by se uložily. Kód, který u studenta běžel, ukáže
 **Porovnat s předchozí** nebo paleta příkazů (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>) → Show generated code.
+Když si Chatbook přepnete ⇆ na kód, před **Vrátit…** nebo **Uznat…** ho přepněte zpět na prompty, jinak to
+JupyterLab nedovolí (student by místo svých promptů dostal kód).
 </div>
 
 **Další situace:**
