@@ -41,6 +41,10 @@ Video na YouTube: <https://youtu.be/V3ncenCcy74>
 Každá odevzdaná i vrácená verze se archivuje, nic se nepřepisuje. Po každém kroku přijde e-mail: učiteli
 o odevzdání, studentovi potvrzení a potom zpráva o vrácení nebo uznání.
 
+**Odevzdaná práce se už nedá změnit.** Odevzdaná verze se uloží do archivu na serveru, kam student nemá
+přístup. Dokud ji učitel nevyřídí, nejde odevzdat znovu, a úpravy zápisníku ve vlastních souborech (ani
+v kopiích ve složce `odevzdani`) odevzdanou verzi nezmění. Učitel tak hodnotí přesně to, co student odevzdal.
+
 | Stav u studenta | Stav u učitele | Co to znamená |
 |---|---|---|
 | *neodevzdáno* | – | zatím nic neodevzdáno |
@@ -61,13 +65,16 @@ případně připište poznámku pro učitele a potvrďte **Odevzdat**.
 
 * Odevzdá se aktuální stav zápisníku, **i s neuloženými změnami**.
 * Úkoly vám zadal učitel. Když v nabídce žádný není, nejste zapsaní ve třídě: napište vyučujícímu.
-* **Spletli jste se?** Dokud učitel práci nevyřídí, odevzdejte znovu. Nová verze nahradí čekající
-  (v nabídce je u úkolu „nahradí odevzdanou verzi N“).
+* **Spletli jste se?** Odevzdanou práci už nejde vyměnit ani opravit, ani přes soubory. Napište učiteli,
+  vrátí vám ji k přepracování a pak odevzdáte opravenou verzi. Úkol, který čeká na učitele, v nabídce
+  Odevzdat není.
 
 <div class="pozor" markdown="1">
 **Před odevzdáním** spusťte celý zápisník odshora: ⏩ v liště zápisníku (Kernel → Restart Kernel and Run All
 Cells). Učitel uvidí výsledky tak, jak jsou v zápisníku uložené. Proč na tom záleží, je na stránce
 [Ovládání zápisníku](../jupyterlab-zapisnik).
+
+Zkontrolujte, co odevzdáváte: opravit to později bez učitele nejde.
 </div>
 
 ## Přehled a vrácená práce
@@ -95,9 +102,12 @@ Tlačítko **Verze a komentáře** ukáže všechny verze úkolu s celkovými ko
 
 | Tlačítko | Co udělá |
 |---|---|
-| **Otevřít** | kopie poslední verze k úpravám (jen dokud úkol není uznaný) |
-| **Zobrazit** | starší verze, jen pro čtení |
+| **Otevřít** | kopie poslední verze k úpravám (jen když je úkol vrácený k přepracování) |
+| **Zobrazit** | kterákoli verze, jen pro čtení (čeká-li úkol na učitele, i ta poslední) |
 | **Porovnat s předchozí** | v nové záložce ukáže, co se mezi verzemi změnilo (buňky i výstupy) |
+
+Kopie se ukládají do složky `odevzdani` ve vašich souborech. Jejich úpravy odevzdanou verzi nezmění, učitel
+ji vidí z archivu. Opravenou kopii je potřeba odevzdat.
 
 # Učitel
 
@@ -139,6 +149,9 @@ Po **Hodnotit** se otevře kopie zápisníku. V liště je jméno studenta, úko
 Zápisník s komentáři se uloží jako nová verze a vaše kopie se zavře. Hláška nabídne **Hodnotit další**:
 přednostně stejný úkol u dalšího studenta, jinak nejstarší čekající práci.
 
+Hodnotíte verzi z archivu na serveru. Student ji od odevzdání nemůže změnit ani nahradit, dokud mu ji
+nevrátíte. Když mu ji vrátíte, upravuje už novou verzi s vašimi komentáři.
+
 <div class="pozor" markdown="1">
 **Komentář vkládejte jen tlačítkem 💬 Komentář** (nebo MENDELU → Vložit komentář učitele). Ručně přidaná
 markdown buňka komentář není: není žlutá a student ji může změnit.
@@ -154,7 +167,10 @@ mohou lišit od studentových a s vrácením by se uložily. Kód, který u stud
   poslední verzi zpět, s komentářem e-mailem.
 * **Více učitelů ve třídě:** práci vyřídí kterýkoli z nich, ale jen jednou. Když ji mezitím vyřídil
   kolega, dozvíte se to.
-* **Student mezitím odevzdal novou verzi:** vrácení i uznání se odmítne. Novou verzi otevřete z přehledu.
+* **Student chce opravit odevzdanou práci:** vraťte mu ji (↩ Vrátit…, komentář nepovinný), pak může
+  odevzdat znovu.
+* **Hodnotíte starou kopii:** kolega práci mezitím vrátil a student odevzdal novou verzi. Vrácení i uznání
+  se odmítne, novou verzi otevřete z přehledu.
 
 ## Správa tříd
 
