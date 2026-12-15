@@ -27,6 +27,11 @@ Jako jazykový model se používá Gemini od Googlu, který má pro běžné pou
 bezplatnou úroveň (*free tier*). Model je na serveru přednastavený, každý
 uživatel si jen vytvoří a vloží vlastní API klíč.
 
+Stejný klíč používá i **recenze zápisníku před odevzdáním** (MENDELU → Recenze
+notebooku…), viz [Odevzdávání prací a hodnocení](../jupyterlab-odevzdavani#recenze).
+Čerpá stejný denní limit. Při přetížení nebo vyčerpaném limitu jednoho modelu
+vyberte v dialogu recenze jiný model.
+
 ## Obsah
 
 **Co potřebujete?**
@@ -35,6 +40,7 @@ uživatel si jen vytvoří a vloží vlastní API klíč.
 * Zeptat se na kód nebo chybu → [Chat](#chat)
 * Prozkoumat data bez psaní kódu → [Chatbook](#chatbook)
 * Nechat si napsat kód do buňky → [AI pomocník v zápisníku](#zapisnik)
+* Nechat si práci zrecenzovat před odevzdáním → [Recenze](../jupyterlab-odevzdavani#recenze)
 * AI neodpovídá nebo buňka visí → [Když AI neodpovídá](#problemy)
 * Hláška *You have reached a rate limit* → [Vyčerpaný limit](#rate-limit)
 * Změnit model → [Změna modelu](#zmena-modelu)

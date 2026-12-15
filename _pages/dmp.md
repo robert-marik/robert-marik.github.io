@@ -15,6 +15,8 @@ layout: post
 -   Učební text je primárně v [online
     formě](https://robert-marik.github.io/dmp). PDF verze bude v Moodle.
 -   Budeme pracovat v systému Jupyter na [JupyterHub serveru MENDELU](https://jupyter.mendelu.cz)
+-   Před odevzdáním si práci nechte [zrecenzovat](/jupyterlab-odevzdavani#recenze) podle pravidel úkolu
+    (MENDELU → Recenze notebooku…). Recenze upozorní na formální nedostatky, hodnotí ale vyučující.
 -   [Moodle](https://moodle.mendelu.cz/course/view.php?id=631) předmětu obsahuje podmínky pro ukončení, rozcestník, požadavky na ukočení, diskusní fórum  apod. 
 -   Kurz [Modelování a práce s daty v Pythonu pro začátečníky](https://moodle.mendelu.cz/course/view.php?id=380) je určena především studentům kombinovaného studia, ale mohou využit i studenti presenčního studia.
 

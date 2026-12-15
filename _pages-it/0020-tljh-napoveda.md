@@ -53,8 +53,8 @@ Ve vašich souborech se mohou objevit dvě složky, které jste nezakládali. Ka
 
 * [Ovládání zápisníku v JupyterLabu](../jupyterlab-zapisnik): režimy, buňky, klávesové
   zkratky a tahák.
-* [Odevzdávání prací a hodnocení](../jupyterlab-odevzdavani): odevzdání, komentáře učitele, vrácení
-  a uznání, správa tříd.
+* [Odevzdávání prací a hodnocení](../jupyterlab-odevzdavani): recenze před odevzdáním, odevzdání,
+  komentáře učitele, vrácení a uznání, správa tříd a pravidla recenze.
 * [AI asistent na serveru](../tljh-ai): zprovoznění, API klíč, použití.
 * [Dochází paměť na serveru](../tljh-pamet): co dělat, když spadne kernel nebo
   se zápisník nespustí.

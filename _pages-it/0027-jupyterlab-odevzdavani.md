@@ -34,7 +34,8 @@ Video na YouTube: <https://youtu.be/V3ncenCcy74>
 
 # Jak to funguje
 
-1. **Student odevzdá** zápisník k úkolu (MENDELU → Odevzdat…).
+1. **Student odevzdá** zápisník k úkolu (MENDELU → Odevzdat…). Předtím si ho může nechat
+   [zrecenzovat](#recenze) jazykovým modelem podle pravidel úkolu.
 2. **Učitel ho ohodnotí**: do zápisníku vloží komentáře a práci **vrátí k přepracování**, nebo ji **uzná**.
 3. Vrácenou práci student opraví a odevzdá znovu. Kolečko se opakuje, dokud učitel práci neuzná.
 
@@ -56,6 +57,34 @@ v kopiích ve složce `odevzdani`) odevzdanou verzi nezmění. Učitel tak hodno
 
 # Student
 
+## Recenze před odevzdáním {#recenze}
+
+Před odevzdáním si můžete nechat zápisník zrecenzovat jazykovým modelem: **MENDELU → Recenze notebooku…**
+(nebo pravým tlačítkem myši v zápisníku). Recenze najde formální, jazykové a metodické nedostatky, třeba
+chybějící metadata, nevysvětlený parametr, neokomentovaný graf nebo kód, který neodpovídá rovnici v textu.
+Nic se při ní neodevzdává a učitel ji nevidí.
+
+{% include lightbox.html file="odevzdani_recenze-dialog.png" %}
+
+* **Pravidla**: *Obecná pravidla*, nebo úkol, ke kterému učitel napsal vlastní pravidla. Ta se přidají
+  k obecným a říkají, co přesně se u úkolu hodnotí. Předvybraný je úkol, ke kterému zápisník patří, jinak
+  úkol s nejbližším termínem. Podle zápisníku se samy přidají pravidla pro jeho jazyk (Python, R)
+  a pro Chatbook. Tlačítko **Zobrazit pravidla** ukáže, podle čeho se bude recenzovat.
+* **Model**: předvybraný je výchozí model, který nastavil správce serveru. Když je přetížený (chyba `503`)
+  nebo jste vyčerpali jeho denní limit (`429`), vyberte jiný model ze seznamu, třeba jinou verzi Flash nebo
+  Flash-Lite. Vybraný model se zapamatuje.
+* Výsledek se ukáže v panelu vedle zápisníku: kontrolní body, nalezené nedostatky (*nepropustná chyba* je
+  potřeba opravit, *doporučení* je námět) a shrnutí. Po opravách stačí v panelu kliknout na **Recenzovat
+  znovu**, recenzuje se aktuální stav zápisníku i s neuloženými změnami.
+* Recenze běží na **váš Gemini klíč** z AI asistenta a čerpá jeho denní limit, viz
+  [AI asistent na serveru](../tljh-ai). Bez klíče nefunguje.
+* Recenzi dělá jazykový model a **může se mýlit**: něco přehlédne, nebo vytkne něco, co v pořádku je.
+  Hodnotí učitel, ne recenze.
+
+{% include lightbox.html file="odevzdani_recenze.png" %}
+
+V dialogu **Odevzdat…** je také tlačítko **Nejdřív recenzovat**: spustí recenzi podle pravidel vybraného úkolu.
+
 ## Odevzdání
 
 Otevřete zápisník a zvolte **MENDELU → Odevzdat…**. V nabídce vyberte úkol (u něj je termín a stav),
@@ -76,7 +105,8 @@ případně připište poznámku pro učitele a potvrďte **Odevzdat**.
 Cells). Učitel uvidí výsledky tak, jak jsou v zápisníku uložené. Proč na tom záleží, je na stránce
 [Ovládání zápisníku](../jupyterlab-zapisnik).
 
-Zkontrolujte, co odevzdáváte: opravit to později bez učitele nejde.
+Zkontrolujte, co odevzdáváte: opravit to později bez učitele nejde. Pomoct může
+[recenze](#recenze) podle pravidel úkolu.
 </div>
 
 ## Přehled a vrácená práce
@@ -183,12 +213,44 @@ učitel třídy pak sám mění název, úkoly a studenty. Změny platí hned.
 
 {% include lightbox.html file="odevzdani_trida.png" %}
 
-* **Úkoly**: název, nepovinný termín (datum, případně čas) a odkaz na zadání, který student uvidí u úkolu.
-  Pořadí úkolů je pořadí sloupců v přehledu.
+* **Úkoly**: název, nepovinný termín (datum, případně čas), odkaz na zadání, který student uvidí u úkolu,
+  a **pravidla recenze** (viz níže). Pořadí úkolů je pořadí sloupců v přehledu.
 * **Studenti**: jména účtů nebo e-maily, jakkoli oddělené. Stačí vložit export ze studijní agendy UIS.
   Po uložení editor vypíše, kdo ještě nemá účet nebo e-mail.
 * **E-maily**: bez zaškrtnutí nechodí učitelům e-mail o každém odevzdání, stačí fronta v přehledu.
 * Úkol, který už má odevzdání, nejde přejmenovat. Odebrat ho jde: zmizí z přehledů, archiv zůstane.
+
+## Pravidla recenze {#pravidla-recenze}
+
+Podle pravidel jazykový model [recenzuje](#recenze) zápisníky studentů. Obecná pravidla (jazyk, metadata,
+matematický zápis, okomentované grafy, závěr) a pravidla pro jazyk kódu a Chatbook platí vždy a spravuje je
+správce serveru. Učitel k nim pro svůj úkol přidá vlastní, třeba co musí obsahovat úvod nebo jaký model se
+má v kódu řešit.
+
+1. **MENDELU → Správa tříd**, pod seznamem tříd sekce **Pravidla recenze** → **Nová pravidla**. Vyplňte
+   jméno (malá písmena bez diakritiky, číslice, `-`, např. `dmp-projekt`) a text a uložte.
+2. U třídy **Upravit** a v tabulce úkolů ve sloupci **Pravidla recenze** vyberte pravidla. Výchozí je
+   *jen obecná*. Uložit.
+
+{% include lightbox.html file="odevzdani_pravidla.png" %}
+
+Od té chvíle studenti třídy uvidí úkol v nabídce Recenze notebooku… (dokud ho mohou odevzdat). Jedna
+pravidla můžete použít u více úkolů a tříd, třeba i v dalším roce.
+
+* **Text** je Markdown, pokyny pro jazykový model. Body, které má recenze u každé práce vyhodnotit, pište
+  pod nadpis `## Kontrolní body` jako seznam, např. `a) **Úvod a definice modelu:** …`. Co je
+  *nepropustná chyba*, napište výslovně. Obecná pravidla neopakujte, přidávají se sama.
+* Pravidla úkolu obecná pravidla doplňují; když si odporují, platí pravidla úkolu (třeba práce v angličtině).
+* **Upravovat** pravidla smějí jejich **autoři** (zakladatel a ti, které připíše do pole Autoři) a správce
+  serveru. Ostatní učitelé je jen zobrazí a mohou je vybrat u svého úkolu. Předchozí verze se archivují.
+* Správce serveru tu navíc nastavuje **výchozí model recenze** pro všechny.
+* Jak bude recenze vypadat, vyzkoušíte sami: jako učitel třídy vidíte v Recenze notebooku… všechny úkoly
+  svých tříd.
+
+<div class="pozor" markdown="1">
+**Pravidla vidí i studenti** (Zobrazit pravidla). Nepište do nich řešení ani nic, co mají studenti
+vymyslet sami.
+</div>
 
 # Složka odevzdani {#slozka-odevzdani}
 
@@ -208,6 +270,7 @@ umí otevřít a upravit jen vaše soubory.
 
 | Kdo | Menu / tlačítko | Co udělá |
 |---|---|---|
+| student | MENDELU → Recenze notebooku… | recenze jazykovým modelem podle pravidel úkolu |
 | student | MENDELU → Odevzdat… | odevzdá otevřený zápisník k vybranému úkolu |
 | student | MENDELU → Odevzdání | úkoly se stavem, vrácené nahoře |
 | student | Otevřít s komentáři | vrácená verze k opravě |
@@ -216,7 +279,7 @@ umí otevřít a upravit jen vaše soubory.
 | učitel | Hodnotit | otevře práci k hodnocení |
 | učitel | 💬 Komentář | žlutý komentář pod vybranou buňku |
 | učitel | ↩ Vrátit… · ✓ Uznat… | vrátí k přepracování / uzná, s celkovým komentářem |
-| učitel | MENDELU → Správa tříd | úkoly, termíny, studenti |
+| učitel | MENDELU → Správa tříd | úkoly, termíny, studenti, pravidla recenze |
 
 # Další informace
 
