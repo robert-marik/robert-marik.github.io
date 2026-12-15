@@ -32,9 +32,9 @@ Jak si AI asistenta zprovoznit, je v [podrobném návodu](../tljh-ai).
 
 ## Odevzdávání domácích úloh
 
-<iframe style="width:100%; aspect-ratio:16/9" src="https://www.youtube-nocookie.com/embed/kcJiqMeuc3A" title="Odevzdávání domácích úloh" frameborder="0" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+<iframe style="width:100%; aspect-ratio:16/9" src="https://www.youtube-nocookie.com/embed/bLLGa6TPAFc" title="Odevzdávání domácích úloh" frameborder="0" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
 
-Video na YouTube: <https://youtu.be/kcJiqMeuc3A>.
+Video na YouTube: <https://youtu.be/bLLGa6TPAFc>.
 Postup pro studenty i učitele se snímky je na stránce [Odevzdávání prací a hodnocení](../jupyterlab-odevzdavani).
 
 ## Složky odevzdani a sdilene

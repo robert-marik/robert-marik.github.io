@@ -28,9 +28,9 @@ i Chatbook.
 
 Celý postup včetně recenze od AI je ve videu (5 minut, kapitoly jsou v popisu na YouTube):
 
-<iframe style="width:100%; aspect-ratio:16/9" src="https://www.youtube-nocookie.com/embed/kcJiqMeuc3A" title="Odevzdávání domácích úloh" frameborder="0" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+<iframe style="width:100%; aspect-ratio:16/9" src="https://www.youtube-nocookie.com/embed/bLLGa6TPAFc" title="Odevzdávání domácích úloh" frameborder="0" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
 
-Video na YouTube: <https://youtu.be/kcJiqMeuc3A>
+Video na YouTube: <https://youtu.be/bLLGa6TPAFc>
 
 # Jak to funguje
 
