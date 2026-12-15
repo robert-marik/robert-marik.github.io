@@ -26,11 +26,11 @@ přímo v JupyterLabu, bez posílání souborů e-mailem. Student práci odevzd�
 a vrátí ji k přepracování, nebo ji uzná. Všechno je v menu **MENDELU**. Odevzdat jde zápisník v Pythonu, v R
 i Chatbook.
 
-Celý postup je ve videu (4,5 minuty, kapitoly jsou v popisu na YouTube):
+Celý postup včetně recenze od AI je ve videu (5 minut, kapitoly jsou v popisu na YouTube):
 
-<iframe style="width:100%; aspect-ratio:16/9" src="https://www.youtube-nocookie.com/embed/V3ncenCcy74" title="Odevzdávání domácích úloh" frameborder="0" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+<iframe style="width:100%; aspect-ratio:16/9" src="https://www.youtube-nocookie.com/embed/kcJiqMeuc3A" title="Odevzdávání domácích úloh" frameborder="0" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
 
-Video na YouTube: <https://youtu.be/V3ncenCcy74>
+Video na YouTube: <https://youtu.be/kcJiqMeuc3A>
 
 # Jak to funguje
 
