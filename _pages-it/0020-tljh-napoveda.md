@@ -23,6 +23,13 @@ Video na YouTube: <https://youtu.be/hlnTEanA5ro>
 Video na YouTube: <https://youtu.be/6B6TAgC7q0Y>.
 Klávesové zkratky a tahák jsou na stránce [Ovládání zápisníku v JupyterLabu](../jupyterlab-zapisnik).
 
+## AI asistent
+
+<iframe style="width:100%; aspect-ratio:16/9" src="https://www.youtube-nocookie.com/embed/4JV8jkmK5J0" title="AI asistent v Jupyteru" frameborder="0" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+
+Video na YouTube: <https://youtu.be/4JV8jkmK5J0>.
+Jak si AI asistenta zprovoznit, je v [podrobném návodu](../tljh-ai).
+
 ## Základní statistika v R
 
 <iframe style="width:100%; aspect-ratio:16/9" src="https://www.youtube-nocookie.com/embed/kNmIec20rdk" title="Základní statistika v R" frameborder="0" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
@@ -40,13 +47,6 @@ Video na YouTube: <https://youtu.be/9GtwAqwkQFY>.
 Stejná data o stromech, ale zadání píšeme česky a kód v R napíše AI: Chatbook přepneme
 v nastavení na R, kód před spuštěním zkontrolujeme a spustíme. Více o Chatbooku je
 v [návodu k AI asistentovi](../tljh-ai#chatbook).
-
-## AI asistent
-
-<iframe style="width:100%; aspect-ratio:16/9" src="https://www.youtube-nocookie.com/embed/4JV8jkmK5J0" title="AI asistent v Jupyteru" frameborder="0" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
-
-Video na YouTube: <https://youtu.be/4JV8jkmK5J0>.
-Jak si AI asistenta zprovoznit, je v [podrobném návodu](../tljh-ai).
 
 ## Odevzdávání domácích úloh
 
