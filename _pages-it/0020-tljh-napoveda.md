@@ -1,14 +1,14 @@
 ---
 title: Nápověda k serveru jupyter.mendelu.cz
 author: Robert Mařík
-date: 2026-12-12
+date: 2026-12-16
 layout: post
 permalink: tljh-napoveda
 ---
 
 Krátká videa ukazují, jak na serveru
-[jupyter.mendelu.cz](https://jupyter.mendelu.cz) pracovat se zápisníky, s AI
-asistentem a jak odevzdávat domácí úlohy.
+[jupyter.mendelu.cz](https://jupyter.mendelu.cz) pracovat se zápisníky v Pythonu a v R,
+s AI asistentem a jak odevzdávat domácí úlohy.
 
 ## Práce v Jupyteru
 
@@ -22,6 +22,15 @@ Video na YouTube: <https://youtu.be/hlnTEanA5ro>
 
 Video na YouTube: <https://youtu.be/6B6TAgC7q0Y>.
 Klávesové zkratky a tahák jsou na stránce [Ovládání zápisníku v JupyterLabu](../jupyterlab-zapisnik).
+
+## Základní statistika v R
+
+<iframe style="width:100%; aspect-ratio:16/9" src="https://www.youtube-nocookie.com/embed/kNmIec20rdk" title="Základní statistika v R" frameborder="0" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+
+Video na YouTube: <https://youtu.be/kNmIec20rdk>.
+Zápisník v R s daty o stromech: načtení CSV, souhrnné statistiky, krabicový graf,
+analýza rozptylu s Tukeyho testem, lineární regrese a předpověď. Na konci odhlášení,
+které uvolní paměť serveru.
 
 ## AI asistent
 
