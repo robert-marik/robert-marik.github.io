@@ -1,7 +1,7 @@
 ---
 title: The Littlest JupyterHub s AI
 author: Robert Mařík
-date: 2026-12-01
+date: 2026-12-16
 layout: post
 permalink: tljh-ai
 ---
@@ -162,6 +162,7 @@ Chatbook je zápisník, do jehož buněk nepíšete kód, ale pokyny v přirozen
 jazyce. AI k nim vygeneruje kód, spustí ho a pod buňku vypíše výsledek. Hodí se
 na rychlé prozkoumání dat, i když programovací jazyk zatím moc neznáte.
 Ukázka pracuje se souborem `rys.xls` s počty rysů a zajíců v letech 1900–1920.
+Chatbook přepnutý na R při práci ukazuje video [Chatbook v R](https://youtu.be/9GtwAqwkQFY).
 
 1. Nahrajte datový soubor do složky a v Launcheru (modré tlačítko `+`)
    klikněte v části *Notebook* na dlaždici *Chatbook*.

@@ -32,6 +32,15 @@ Zápisník v R s daty o stromech: načtení CSV, souhrnné statistiky, krabicov�
 analýza rozptylu s Tukeyho testem, lineární regrese a předpověď. Na konci odhlášení,
 které uvolní paměť serveru.
 
+## Chatbook v R
+
+<iframe style="width:100%; aspect-ratio:16/9" src="https://www.youtube-nocookie.com/embed/9GtwAqwkQFY" title="Chatbook v R" frameborder="0" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+
+Video na YouTube: <https://youtu.be/9GtwAqwkQFY>.
+Stejná data o stromech, ale zadání píšeme česky a kód v R napíše AI: Chatbook přepneme
+v nastavení na R, kód před spuštěním zkontrolujeme a spustíme. Více o Chatbooku je
+v [návodu k AI asistentovi](../tljh-ai#chatbook).
+
 ## AI asistent
 
 <iframe style="width:100%; aspect-ratio:16/9" src="https://www.youtube-nocookie.com/embed/4JV8jkmK5J0" title="AI asistent v Jupyteru" frameborder="0" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
