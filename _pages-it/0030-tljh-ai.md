@@ -22,6 +22,7 @@ Přidává do JupyterLabu tři věci:
   Nakonec si celý postup necháte převést na obyčejný zápisník v Pythonu nebo R.
 
 Ukázka práce s Notebook Intelligence je v [krátkém videu](https://youtu.be/4JV8jkmK5J0).
+Na vlastní počítač si Notebook Intelligence nainstalujete podle návodu [Jupyter na vlastním počítači](../jupyter-doma#nbi).
 
 Jako jazykový model se používá Gemini od Googlu, který má pro běžné používání
 bezplatnou úroveň (*free tier*). Model je na serveru přednastavený, každý

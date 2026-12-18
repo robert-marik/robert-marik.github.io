@@ -115,7 +115,8 @@ vašem lokálním PC.
     -   [Miniforge](https://conda-forge.org/download/) nainstaluje
         Python a správce balíčků conda (mamba) s balíčky z komunitního
         kanálu conda-forge. Další knihovny, Jupyter nebo Spyder se
-        doinstalují podle potřeby.
+        doinstalují podle potřeby. Postup pro JupyterLab s R a AI
+        asistentem je v návodu [Jupyter na vlastním počítači](/jupyter-doma).
     -   [uv](/navody/uv) je rychlý správce Pythonu, balíčků a projektů.
         Hodí se, pokud chcete mít pro každý projekt vlastní prostředí.
     -   [Instalace
