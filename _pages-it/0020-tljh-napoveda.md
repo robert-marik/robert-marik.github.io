@@ -17,7 +17,8 @@ Co server nabízí:
 * **Odevzdávání domácích úloh**: AI recenze před odevzdáním, komentáře učitele, vrácení k opravě a uznání.
 * **Verze zápisníku**: uložení rozpracovaného stavu, porovnání s aktuálním a návrat zpět
   (viz [níže](#verze-zápisníku)).
-* **Sdílení**: zveřejnění zápisníku jako webové stránky nebo jako GitHub gist.
+* **Sdílení**: zveřejnění zápisníku jako webové stránky nebo jako GitHub gist
+  (viz [níže](#sdílení-a-gist)).
 
 ## Práce v Jupyteru
 
@@ -97,6 +98,24 @@ Ve vašich souborech se mohou objevit dvě složky, které jste nezakládali. Ka
   se zápisníky zobrazují na webu. Úprava souboru v ní hned změní sdílenou stránku a smazání podsložky zruší
   sdílení (odkaz přestane fungovat). Složku založí server sám při každém spuštění. Kdyby chyběla a Sdílet…
   hlásil chybu, zastavte a znovu spusťte server (File → Hub Control Panel → Stop My Server, Start My Server).
+
+## Sdílení a gist
+
+Zápisník můžete ukázat i lidem bez účtu na serveru, a to dvěma způsoby:
+
+* **MENDELU → Sdílet…** uloží kopii zápisníku a dá vám odkaz (i QR kód). Kdokoli s odkazem uvidí zápisník
+  jako webovou stránku, může si ho stáhnout a přihlášený uživatel si ho jedním kliknutím zkopíruje do svého
+  Jupyteru. Po úpravách stačí znovu Sdílet… a odkaz zůstane stejný. Zápisník lze zařadit i do veřejného seznamu
+  zveřejněných zápisníků. Přehled a rušení sdílení najdete v **MENDELU → Moje sdílené notebooky**.
+* **MENDELU → Zveřejnit jako gist…** uloží zápisník na GitHub. [Gist](https://gist.github.com) je malý
+  repozitář na GitHubu pro jeden nebo několik souborů: má vlastní odkaz, GitHub zápisník zobrazí i s grafy
+  a pamatuje si všechny jeho dřívější verze. Gist může být veřejný, nebo tajný (uvidí ho jen ten, komu pošlete
+  odkaz). Opakované zveřejnění aktualizuje tentýž gist. Potřebujete účet na GitHubu a jednou zadat token
+  (**MENDELU → GitHub token…**, s oprávněním `gist`).
+
+Proč gist, když existuje Sdílet…? Sdílení na serveru trvá, jen dokud máte účet na serveru. Gist patří vám,
+zůstane po skončení studia, dá se otevřít v Google Colabu nebo poslat kolegům a hodí se jako ukázka vaší práce.
+GitHub je navíc osvědčený a běžně používaný způsob sdílení kódu ve vědeckém i programátorském světě.
 
 ## Další informace
 
