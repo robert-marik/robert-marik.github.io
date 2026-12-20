@@ -10,6 +10,15 @@ Krátká videa ukazují, jak na serveru
 [jupyter.mendelu.cz](https://jupyter.mendelu.cz) pracovat se zápisníky v Pythonu a v R,
 s AI asistentem a jak odevzdávat domácí úlohy.
 
+Co server nabízí:
+
+* **Python a R v prohlížeči**: zápisníky v JupyterLabu bez instalace, stačí se přihlásit.
+* **AI asistent a Chatbook**: pomoc s kódem, zadání česky a kód napíše AI.
+* **Odevzdávání domácích úloh**: AI recenze před odevzdáním, komentáře učitele, vrácení k opravě a uznání.
+* **Verze zápisníku**: uložení rozpracovaného stavu, porovnání s aktuálním a návrat zpět
+  (viz [níže](#verze-zápisníku)).
+* **Sdílení**: zveřejnění zápisníku jako webové stránky nebo jako GitHub gist.
+
 ## Práce v Jupyteru
 
 <iframe style="width:100%; aspect-ratio:16/9" src="https://www.youtube-nocookie.com/embed/hlnTEanA5ro" title="Práce v Jupyteru" frameborder="0" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
@@ -54,6 +63,28 @@ v [návodu k AI asistentovi](../tljh-ai#chatbook).
 
 Video na YouTube: <https://youtu.be/bLLGa6TPAFc>.
 Postup pro studenty i učitele se snímky je na stránce [Odevzdávání prací a hodnocení](../jupyterlab-odevzdavani).
+
+## Verze zápisníku
+
+JupyterLab sám drží jen jeden kontrolní bod, který každé uložení (Ctrl+S) přepíše. Před větší změnou
+si proto můžete uložit verzi a později se k ní vrátit.
+
+* Verzování se zapíná pro každý zápisník zvlášť: **MENDELU → Verzovat tento zápisník**. Teprve pak se
+  objeví další dvě položky. Vypnutím se uložené verze nesmažou, jen se skryjí.
+* **MENDELU → Uložit verzi…** uloží aktuální stav i s neuloženými změnami, s nepovinným popisem.
+* **MENDELU → Verze zápisníku…** ukáže seznam verzí od nejnovější:
+  * **Zobrazit**: verze jen pro čtení, bez spuštění kódu.
+  * **Porovnat s aktuálním**: rozdíly buňku po buňce, v kódu i ve výstupech.
+  * **Obnovit…**: současný stav se nejdřív sám uloží jako verze „před obnovením“, obnovení jde tedy vrátit.
+  * **Smazat**.
+* Nejvýš **10 verzí** na zápisník, uložení další smaže nejstarší (server na to předem upozorní).
+* Verze se ukládají do skryté složky `.verze` ve vašich souborech, přejmenováním nebo přesunem zápisníku
+  se neztratí. Zápisníky ve složce `odevzdani` se neverzují, odevzdané verze uchovává archiv odevzdávání.
+
+Jde o jednoduchou pojistku. Kdo potřebuje výkonnější správu verzí (neomezenou historii, větve, spolupráci
+více lidí), ať použije [Jupytext](https://jupytext.readthedocs.io) a [git](https://git-scm.com):
+Jupytext uloží zápisník i jako čitelný textový soubor (`.py`, `.R`, `.md`), jehož změny git přehledně
+porovnává.
 
 ## Složky odevzdani a sdilene
 
