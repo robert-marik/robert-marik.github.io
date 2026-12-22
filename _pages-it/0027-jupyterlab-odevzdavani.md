@@ -77,7 +77,8 @@ Nic se při ní neodevzdává a učitel ji nevidí.
   potřeba opravit, *doporučení* je námět) a shrnutí. Po opravách stačí v panelu kliknout na **Recenzovat
   znovu**, recenzuje se aktuální stav zápisníku i s neuloženými změnami.
 * Recenze běží na **váš Gemini klíč** z AI asistenta a čerpá jeho denní limit, viz
-  [AI asistent na serveru](../tljh-ai). Bez klíče nefunguje.
+  [AI asistent na serveru](../tljh-ai). Bez klíče nefunguje, vložíte ho přes
+  [MENDELU → Klíč Gemini…](../tljh-ai#vlozeni-klice)
 * Recenzi dělá jazykový model a **může se mýlit**: něco přehlédne, nebo vytkne něco, co v pořádku je.
   Hodnotí učitel, ne recenze.
 

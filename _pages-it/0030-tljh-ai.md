@@ -26,7 +26,8 @@ Na vlastní počítač si Notebook Intelligence nainstalujete podle návodu [Jup
 
 Jako jazykový model se používá Gemini od Googlu, který má pro běžné používání
 bezplatnou úroveň (*free tier*). Model je na serveru přednastavený, každý
-uživatel si jen vytvoří a vloží vlastní API klíč.
+uživatel si jen vytvoří vlastní API klíč a vloží ho přes menu *MENDELU → Klíč
+Gemini…*
 
 Stejný klíč používá i **recenze zápisníku před odevzdáním** (MENDELU → Recenze
 notebooku…), viz [Odevzdávání prací a hodnocení](../jupyterlab-odevzdavani#recenze).
@@ -53,7 +54,7 @@ vyberte v dialogu recenze jiný model.
 
 * [User](#user)
   1. [Získání API klíče v Google AI Studiu](#klic)
-  2. [Vložení klíče do Notebook Intelligence](#vlozeni-klice)
+  2. [Vložení klíče v JupyterLabu](#vlozeni-klice)
   3. [Chat](#chat) ([režimy Ask a Agent](#rezimy))
   4. [Chatbook: analýza dat přirozeným jazykem](#chatbook) ([tipy a triky](#tipy))
   5. [AI pomocník v obyčejném zápisníku](#zapisnik)
@@ -66,7 +67,7 @@ vyberte v dialogu recenze jiný model.
 
 Na obrázcích je červeně zarámováno, kam se má kliknout, co vyplnit nebo čeho
 si všimnout. Nejdřív si zkopírujete svůj API klíč z Google AI Studia a vložíte
-ho do nastavení Notebook Intelligence. To stačí udělat jednou. Výhodou oproti
+ho v JupyterLabu přes menu *MENDELU*. To stačí udělat jednou. Výhodou oproti
 klasickému ChatGPT je, že asistent běží přímo na serveru a vidí váš zápisník
 a soubory, takže se dá ptát na konkrétní kód nebo data a kód se rovnou spouští.
 
@@ -103,22 +104,25 @@ počet dotazů za minutu a za den.
 do sdílených souborů. Pokud unikne, v AI Studiu ho smažte (tři tečky v řádku
 klíče) a vytvořte nový.
 
-### 2. Vložení klíče do Notebook Intelligence {#vlozeni-klice}
+### 2. Vložení klíče v JupyterLabu {#vlozeni-klice}
 
-1. V levém svislém panelu JupyterLabu klikněte na ikonu s hvězdičkami (úplně
-   dole). Otevře se panel *Notebook Intelligence* s chatem.
-2. V záhlaví panelu klikněte na ozubené kolo. Otevře se záložka *NBI Settings*,
-   část *General*.
-3. Do pole *API key* vložte zkopírovaný klíč (na obrázku je místo klíče jen
-   ukázkový text).
+1. V horním menu JupyterLabu zvolte *MENDELU → Klíč Gemini…*
 
-   ![](../images/TLJH/nbi_klic.png)
+   ![](../images/TLJH/klic_menu.png)
 
-Ostatní pole nechte, jak jsou. Poskytovatel (*OpenAI Compatible*), model
-(`gemini-3.1-flash-lite`) a adresa (*Base URL*) jsou přednastavené. Nahoře
-v části *Chat model provider* a *Model list* by mělo svítit zelené *OK*.
-Tlačítko pro uložení tu není, změna platí hned. Záložku s nastavením pak
-můžete zavřít.
+2. Do pole v kroku 3 vložte zkopírovaný klíč (místo znaků uvidíte tečky)
+   a klikněte na *Ověřit a uložit*. Pokud klíč ještě nemáte, odkaz v prvním
+   kroku otevře stránku Google AI Studia, kde ho vytvoříte (viz část 1).
+
+   ![](../images/TLJH/klic_dialog.png)
+
+3. Server klíč vyzkouší. Když funguje, objeví se zpráva *Klíč funguje a je
+   uložený*. Když ne, dialog zůstane otevřený a červeně napíše, co je špatně.
+
+Tím je hotovo. Klíč se zadává jen jednou a platí pro chat, Chatbook, pomocníka
+v zápisníku i recenze. Poskytovatel, model (`gemini-3.1-flash-lite`) a adresa
+jsou přednastavené. Stejným postupem klíč později vyměníte za nový. Když
+spustíte recenzi a klíč ještě nemáte, dialog se otevře sám.
 
 Klíč se uloží jako prostý text do souboru `~/.jupyter/nbi/config.json` ve vašem
 domovském adresáři. Soubor nemažte, nikomu ho neposílejte a nekopírujte ho do
@@ -126,8 +130,8 @@ sdílených složek.
 
 ### 3. Chat {#chat}
 
-Chat je v levém panelu *Notebook Intelligence* (viz obrázek výše). Dotaz
-napište do pole *Ask Notebook Intelligence…* a odešlete klávesou `Enter` nebo
+Chat je v levém panelu *Notebook Intelligence*, otevřete ho ikonou
+s hvězdičkami úplně dole. Dotaz napište do pole *Ask Notebook Intelligence…* a odešlete klávesou `Enter` nebo
 modrou šipkou. Asistent vidí otevřený zápisník, takže se můžete ptát třeba
 „Co dělá druhá buňka?“ nebo „Proč mi to hlásí chybu?“. Příkazem `/clear`
 začnete novou konverzaci.
@@ -329,8 +333,8 @@ Ne každé čekání je ale chyba AI:
 
 Další chyby:
 
-* *API key not valid* (chyby `401`, `403`): zkontrolujte v *NBI Settings →
-  General*, že je v poli *API key* vložený celý klíč bez mezer navíc.
+* *API key not valid* (chyby `401`, `403`): vložte klíč znovu
+  přes *MENDELU → Klíč Gemini…* Dialog ho rovnou ověří.
 * `429`, *RESOURCE_EXHAUSTED* nebo *You have reached a rate limit. Set up
   billing to increase your limits and unblock your work*: vyčerpali jste limit
   bezplatné úrovně (viz následující odstavec).
@@ -346,7 +350,7 @@ kartou a za dotazy byste platili. Pro práci ve výuce bezplatná úroveň stač
 
 Pokud hláška přijde hned při prvním dotazu, nejspíš máte klíč z univerzitního
 účtu. Ten bezplatnou úroveň nemá. Vytvořte si klíč pod soukromým účtem Google
-(viz část 1) a vložte ho do *NBI Settings*.
+(viz část 1) a vložte ho přes *MENDELU → Klíč Gemini…*
 
 * Pokud jste narazili na limit za minutu (typicky v režimu *Agent*, který
   posílá mnoho dotazů rychle za sebou), stačí chvíli počkat a dotaz zopakovat.
@@ -362,9 +366,9 @@ Pokud hláška přijde hned při prvním dotazu, nejspíš máte klíč z univer
 
 #### Změna modelu {#zmena-modelu}
 
-1. V panelu *Notebook Intelligence* klikněte na ozubené kolo a v *NBI
-   Settings* zůstaňte v části *General* (stejné místo jako při vkládání klíče
-   v části 2 výše).
+1. V levém svislém panelu klikněte na ikonu s hvězdičkami (úplně dole), pak
+   v záhlaví panelu *Notebook Intelligence* na ozubené kolo. Otevře se záložka
+   *NBI Settings*, zůstaňte v části *General*.
 2. V části *Chat model* přepište v poli *Model* název modelu, například
    `gemini-3.1-flash-lite` na `gemini-3.5-flash-lite`. Změna platí hned,
    tlačítko pro uložení tu není. Pole *Provider*, *API key* a *Base URL*
@@ -418,7 +422,11 @@ vyčerpali jste limit nebo je Gemini dlouho přetížená.
 
 1. Zaregistrujte se u vybrané služby (viz tabulka) a vytvořte si API klíč.
 2. V *NBI Settings → General → Chat model* nechte *Provider* na *OpenAI
-   Compatible* a přepište tři pole: *API key*, *Model* a *Base URL*.
+   Compatible* a přepište tři pole: *API key*, *Model* a *Base URL*. Menu
+   *MENDELU → Klíč Gemini…* je jen pro Gemini.
+
+   ![](../images/TLJH/nbi_klic.png)
+
 3. Nahoře by mělo u *Chat model provider* a *Model list* svítit zelené *OK*.
 
 Bezplatné služby (stav k prosinci 2026):
@@ -460,9 +468,8 @@ v režimu *Ask* by měl fungovat. Režim *Agent* a Chatbook ale potřebují, aby
 model uměl volat nástroje, a to slabší modely nemusí zvládat.
 
 Do *NBI Settings* se vejde jen jeden klíč najednou. Ostatní klíče si uložte
-bezpečně mimo zápisníky. Návrat ke Gemini: *Model* `gemini-3.1-flash-lite`,
-*Base URL* `https://generativelanguage.googleapis.com/v1beta/openai/` a do
-*API key* klíč z Google AI Studia.
+bezpečně mimo zápisníky. Návrat ke Gemini: vložte klíč z Google AI Studia přes
+*MENDELU → Klíč Gemini…*, model i adresa se nastaví samy.
 
 ### 8. Výuka a licenční podmínky {#vyuka}
 
@@ -513,8 +520,8 @@ Settings*, uloží se jako jeho vlastní nastavení nad tím společným.
 TODO: doplnit obsah souboru `config.json`.
 
 Uživatelé pak musí restartovat svůj server (*File → Hub Control Panel → Stop My
-Server* a znovu spustit). API klíč si každý vloží sám v *NBI Settings*, uloží se
-do `~/.jupyter/nbi/config.json` v jeho domovském adresáři, takže na serveru se
+Server* a znovu spustit). API klíč si každý vloží sám přes *MENDELU → Klíč Gemini…*
+(rozšíření nbcheck, bez něj v *NBI Settings*), uloží se do `~/.jupyter/nbi/config.json` v jeho domovském adresáři, takže na serveru se
 žádný společný klíč neukládá.
 
 Chatbook umí spouštět vygenerovaný kód automaticky. Volbu *Auto-run* lze
