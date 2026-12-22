@@ -79,22 +79,20 @@ reached a rate limit*) a Google vás vyzve k nastavení placení. Pokud soukrom�
 
 ### 1. Získání API klíče v Google AI Studiu {#klic}
 
-1. Přihlaste se svým soukromým Google účtem na <https://aistudio.google.com>.
-2. Vlevo dole klikněte na ikonu klíče (případně *Dashboard → API Keys*).
-
-   ![](../images/TLJH/ai_studio.png)
-
-3. Na stránce *API Keys* klikněte vpravo nahoře na *Create API key*. Pokud už
-   nějaké klíče máte, uvidíte je v tabulce.
+1. Otevřete stránku s klíči <https://aistudio.google.com/api-keys> a přihlaste
+   se svým soukromým účtem Google. Vede na ni i odkaz v dialogu *MENDELU → Klíč
+   Gemini…*
+2. Vpravo nahoře klikněte na *Create API key*. Pokud už nějaké klíče máte,
+   uvidíte je v tabulce.
 
    ![](../images/TLJH/api_keys.png)
 
-4. Klíč pojmenujte (např. `Jupyterhub`), ponechte projekt *Default Gemini
+3. Klíč pojmenujte (např. `Jupyterhub`), ponechte projekt *Default Gemini
    Project* a potvrďte tlačítkem *Create key*.
 
    ![](../images/TLJH/create_key.png)
 
-5. Nový klíč se objeví v tabulce. Zkopírujte ho do schránky ikonou kopírování
+4. Nový klíč se objeví v tabulce. Zkopírujte ho do schránky ikonou kopírování
    v jeho řádku.
 
 Placení (*Set up billing*) není potřeba, bezplatná úroveň stačí. Má ale omezený
