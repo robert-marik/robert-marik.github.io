@@ -171,6 +171,17 @@ zápisník odshora dolů. Když si nejste jistí výsledky, udělejte to. Před 
 **Výpočet trvá moc dlouho?** Čtvereček ■ v liště nebo v příkazovém režimu <kbd>I</kbd>, <kbd>I</kbd> ho přeruší
 (`KeyboardInterrupt`). Ostatní proměnné v paměti zůstanou.
 
+# Jaké hodnoty mají proměnné
+
+**MENDELU → Přehled proměnných** otevře vpravo panel se vším, co má kernel zrovna v paměti, v Pythonu i v R:
+
+* u čísel, krátkých textů a logických hodnot ukáže přímo **hodnotu**,
+* u tabulek, polí a seznamů typ a **rozměr** (třeba `DataFrame 120 × 4`), obsah vypíšete v buňce, například `data.head()`,
+* u každé proměnné, kolik zabírá **paměti**. Klik na záhlaví Paměť seřadí největší nahoru.
+
+Panel se obnoví po každém doběhnutí buňky a jde filtrovat podle názvu nebo typu. Hodí se, když výsledek nevychází:
+hned uvidíte, že v `K` zůstalo 150 místo 100. V Chatbooku přehled není.
+
 # Tahák
 
 | Klávesy | Co udělají |
