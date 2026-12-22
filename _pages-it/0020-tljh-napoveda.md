@@ -119,6 +119,7 @@ GitHub je navíc osvědčený a běžně používaný způsob sdílení kódu ve
 
 ## Další informace
 
+* [Menu MENDELU pro JupyterLab](../jupyterlab-mendelu): přehled všeho, co rozšíření umí.
 * [Ovládání zápisníku v JupyterLabu](../jupyterlab-zapisnik): režimy, buňky, klávesové
   zkratky a tahák.
 * [Odevzdávání prací a hodnocení](../jupyterlab-odevzdavani): recenze před odevzdáním, odevzdání,

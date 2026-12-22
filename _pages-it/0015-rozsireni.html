@@ -1,0 +1,221 @@
+---
+title: Menu MENDELU pro JupyterLab
+permalink: jupyterlab-mendelu
+layout: null
+---
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }}</title>
+<meta name="description" content="Rozšíření JupyterLabu pro výuku na MENDELU: recenze zápisníků od AI, odevzdávání a hodnocení, sdílení odkazem, verze, práce s daty a správa serveru.">
+<meta property="og:title" content="{{ page.title }}">
+<meta property="og:description" content="Recenze od AI, odevzdávání, sdílení, verze a práce s daty přímo v JupyterLabu.">
+<meta property="og:image" content="{{ site.url }}/images/rozsireni/zapisnik.webp">
+<link rel="icon" href="/assets/gitbook/images/favicon.ico">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--soft:#f3f6f4;--text:#17231c;--muted:#53645a;--line:#d9e2dc;--accent:#0a5028;--on:#fff;--dark:#0a5028}
+@media (prefers-color-scheme:dark){:root{--bg:#101613;--soft:#18211c;--text:#e6ede8;--muted:#a2b3a8;--line:#2c3a32;--accent:#7fcf9d;--on:#0c1a12;--dark:#0b3b20}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font:1.0625rem/1.6 "Source Sans 3","Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans",sans-serif}
+.w{max-width:70rem;margin:0 auto;padding:0 1.5rem}
+a{color:var(--accent);text-underline-offset:.2em}
+:focus-visible{outline:3px solid #e8790a;outline-offset:3px}
+h1,h2,h3{line-height:1.2;text-wrap:balance;letter-spacing:-.015em}
+h1{font-size:clamp(2.2rem,5vw,3.5rem);margin:0 0 1rem;font-weight:700}
+h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 .6rem}
+h3{font-size:1.15rem;margin:0 0 .3rem}
+p{margin:0 0 1rem}
+img{max-width:100%;height:auto;display:block}
+header{background:var(--dark);color:#fff;padding:4.5rem 0 0;overflow:hidden}
+header p{font-size:1.25rem;max-width:40rem;color:#dbe9e0}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.75rem 0 3rem}
+.cta a{padding:.65rem 1.2rem;border-radius:.4rem;border:1px solid #ffffff80;color:#fff;text-decoration:none;font-weight:600}
+.cta a:first-child{background:#fff;color:#0a5028}
+.cta a:hover{text-decoration:underline}
+header img{border-radius:.6rem .6rem 0 0;max-height:34rem;width:100%;object-fit:cover;object-position:top}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:1}
+nav .w{display:flex;gap:1.6rem;overflow-x:auto;white-space:nowrap}
+nav a{padding:.9rem 0;color:var(--text);text-decoration:none;font-weight:600;font-size:.98rem}
+nav a:hover{color:var(--accent);text-decoration:underline}
+section{padding:4.5rem 0}
+section:nth-of-type(even){background:var(--soft)}
+.lead{color:var(--muted);font-size:1.15rem;max-width:44rem;margin-bottom:2.2rem}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,25rem),1fr));gap:3rem;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1.8rem 2.5rem}
+.f{border-top:2px solid var(--accent);padding-top:.9rem}
+.f p{margin:0;color:var(--muted)}
+.stack{display:grid;gap:1.6rem}
+figure{margin:0}
+figure img{border:1px solid var(--line);border-radius:.5rem;background:#fff}
+figcaption{color:var(--muted);font-size:.93rem;margin-top:.5rem}
+.gap{margin-top:3rem}
+ol.k{list-style:none;counter-reset:k;margin:0 0 3rem;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1.5rem}
+ol.k li{counter-increment:k;color:var(--muted)}
+ol.k b{display:block;color:var(--text)}
+ol.k li::before{content:counter(k);display:grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--accent);color:var(--on);font-weight:700;margin-bottom:.6rem}
+.menu{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:3rem;align-items:start}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:.5rem 1rem .5rem 0;border-bottom:1px solid var(--line)}
+th{width:15rem;font-weight:600}
+td{color:var(--muted)}
+.videa{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:1.8rem}
+.videa a{color:var(--text);font-weight:600;text-decoration:none}
+.videa a:hover{text-decoration:underline}
+.videa img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:.5rem;margin-bottom:.5rem;border:1px solid var(--line)}
+footer{border-top:1px solid var(--line);padding:2.5rem 0;color:var(--muted);font-size:.95rem}
+@media (max-width:48rem){.menu{grid-template-columns:1fr}.menu figure{max-width:17rem}section{padding:3rem 0}header{padding-top:3rem}th{width:42%}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>Menu MENDELU pro JupyterLab</h1>
+<p>Rozšíření, které do JupyterLabu přidává to, co při výuce chybělo: recenzi od AI, odevzdávání a hodnocení, sdílení odkazem, verze zápisníku a pohodlnou práci s daty. Pro Python, R i Chatbook, celé česky.</p>
+<div class="cta"><a href="https://jupyter.mendelu.cz">Otevřít jupyter.mendelu.cz</a><a href="/tljh-napoveda">Nápověda a videa</a></div>
+<img src="/images/rozsireni/zapisnik.webp" width="2040" height="1200" alt="JupyterLab se zápisníkem o růstu populace, grafem a panelem Proměnné vpravo">
+</div></header>
+
+<nav aria-label="Obsah stránky"><div class="w">
+<a href="#data">Zápisník a data</a><a href="#ai">AI a recenze</a><a href="#odevzdavani">Odevzdávání</a><a href="#sdileni">Sdílení</a><a href="#verze">Verze a místo</a><a href="#server">Správa serveru</a><a href="#menu">Celé menu</a><a href="#videa">Videa</a>
+</div></nav>
+
+<main>
+<section id="data"><div class="w">
+<h2>Zápisník a data</h2>
+<p class="lead">Od tabulky v Excelu k hotové buňce s kódem bez hledání správných parametrů.</p>
+<div class="two">
+<div class="stack">
+<div class="f"><h3>Vložit tabulku ze schránky</h3><p>Buňky zkopírované v Excelu vložíte do dialogu, zkontrolujete náhled a v zápisníku vznikne tabulka v pandas nebo tibble. Tabulka do 50 řádků je přímo v kódu, větší se uloží jako CSV vedle zápisníku.</p></div>
+<div class="f"><h3>Načíst soubor v zápisníku</h3><p>Pravým tlačítkem na soubor CSV, TSV nebo Excel. Rozšíření vloží kód se správnou cestou a samo pozná oddělovač, desetinnou čárku i kódování Windows-1250.</p></div>
+<div class="f"><h3>Přehled proměnných</h3><p>Panel vpravo ukazuje názvy, typy, rozměry a paměť proměnných v Pythonu i v R. Obnovuje se po doběhnutí buňky a dá se filtrovat podle názvu nebo typu.</p></div>
+<div class="f"><h3>Drobnosti, které šetří čas</h3><p>Klávesa O sbalí a rozbalí výstup buňky. Název, autory a klíčová slova vyplníte ve formuláři, bez úprav JSONu. Nápověda se otevře v panelu vedle zápisníku.</p></div>
+</div>
+<figure><a href="/images/rozsireni/tabulka.webp"><img loading="lazy" src="/images/rozsireni/tabulka.webp" alt="Dialog Vložit tabulku s náhledem čtyř dřevin a jejich rozměrů"></a><figcaption>Desetinné čárky z Excelu se převedou na čísla, náhled ukáže výsledek předem.</figcaption></figure>
+</div>
+</div></section>
+
+<section id="ai"><div class="w">
+<h2>AI asistent a recenze zápisníku</h2>
+<p class="lead">AI asistent Notebook Intelligence s modely Gemini a k němu vlastní recenze, která zápisník přečte podle pravidel předmětu ještě před odevzdáním.</p>
+<div class="two">
+<figure><a href="/images/posts/odevzdani_recenze.png"><img loading="lazy" src="/images/posts/odevzdani_recenze.png" alt="Zápisník vlevo a panel s recenzí vpravo"></a><figcaption>Výsledek recenze vedle zápisníku. Po opravách stačí Recenzovat znovu.</figcaption></figure>
+<div class="stack">
+<div class="f"><h3>Recenze podle pravidel</h3><p>Obecná pravidla se skládají s pravidly pro Python, R a Chatbook a s pravidly konkrétního úkolu. Student si je může zobrazit a vybrat si model. Učitel recenzi nevidí a nic se při ní neodevzdává.</p></div>
+<div class="f"><h3>Pravidla píše učitel</h3><p>Editor pravidel je přímo v JupyterLabu, spoluautory mohou být kolegové. Změna platí hned.</p></div>
+<div class="f"><h3>Klíč Gemini na jednom místě</h3><p>Dialog navede k vytvoření klíče, ověří ho a uloží. Jeden klíč pak slouží pro chat, Chatbook i recenze. <a href="/tljh-ai">Návod k AI asistentovi</a></p></div>
+</div>
+</div>
+</div></section>
+
+<section id="odevzdavani"><div class="w">
+<h2>Odevzdávání a hodnocení</h2>
+<p class="lead">Celý oběh seminární práce v JupyterLabu, bez posílání souborů e-mailem.</p>
+<ol class="k">
+<li><b>Student odevzdá</b>Vybere úkol a připíše poznámku. Dialog upozorní na chyby, nespuštěné buňky a chybějící název nebo autora.</li>
+<li><b>Učitel komentuje</b>Otevře práci z fronty a pod buňky vkládá zvýrazněné komentáře. Práce studenta je zamčená proti úpravám.</li>
+<li><b>Vrátí, nebo uzná</b>Student dostane e-mail a zápisník s komentáři. Opravenou práci odevzdá znovu.</li>
+<li><b>Vše je v archivu</b>Každá odevzdaná i vrácená verze zůstává a dvě po sobě jdoucí lze porovnat buňku po buňce.</li>
+</ol>
+<div class="two">
+<figure><a href="/images/posts/odevzdani_hodnoceni.png"><img loading="lazy" src="/images/posts/odevzdani_hodnoceni.png" alt="Odevzdaný zápisník s komentářem učitele"></a><figcaption>Hodnocení: komentář učitele přímo pod buňkou, které se týká.</figcaption></figure>
+<figure><a href="/images/posts/odevzdani_prehled-ucitel.png"><img loading="lazy" src="/images/posts/odevzdani_prehled-ucitel.png" alt="Přehled učitele s frontou k hodnocení a tabulkou studentů"></a><figcaption>Přehled učitele: fronta od nejstaršího odevzdání a tabulka studentů a úkolů.</figcaption></figure>
+</div>
+<div class="grid gap">
+<div class="f"><h3>Správa tříd</h3><p>Úkoly, termíny, odkazy na zadání a pravidla recenze. Studenty stačí vložit jako seznam e-mailů z UIS.</p></div>
+<div class="f"><h3>Export výsledků</h3><p>Stav všech úkolů včetně data a pozdních odevzdání jako CSV, které se otevře přímo v Excelu.</p></div>
+<div class="f"><h3>Náhled rozpracované práce</h3><p>Učitel si u studentů své třídy, které schválil správce, může prohlédnout zápisníky. Jen ke čtení.</p></div>
+</div>
+<p class="gap"><a href="/jupyterlab-odevzdavani">Podrobný postup pro studenty i učitele</a></p>
+</div></section>
+
+<section id="sdileni"><div class="w">
+<h2>Sdílení</h2>
+<p class="lead">Zápisník jako webová stránka, kterou otevře i člověk bez účtu na serveru.</p>
+<div class="two">
+<div class="stack">
+<div class="f"><h3>Odkaz a QR kód</h3><p>Sdílet… uloží kopii a vrátí odkaz. Po úpravách se stránka aktualizuje a odkaz zůstává stejný.</p></div>
+<div class="f"><h3>Otevřít v mém Jupyteru</h3><p>Přihlášený uživatel si sdílený zápisník jedním tlačítkem zkopíruje k sobě a může v něm hned počítat. Ostatní si ho stáhnou.</p></div>
+<div class="f"><h3>Seznam zveřejněných zápisníků</h3><p>Vyhledávání bez ohledu na diakritiku, řazení a filtr podle klíčových slov. Do seznamu se dostanou zápisníky autorů schválených správcem.</p></div>
+<div class="f"><h3>GitHub gist</h3><p>Zveřejnění pod vlastním účtem na GitHubu, veřejně i neveřejně. Opakované zveřejnění aktualizuje tentýž gist.</p></div>
+</div>
+<figure><a href="/images/rozsireni/stranka.webp"><img loading="lazy" src="/images/rozsireni/stranka.webp" alt="Sdílený zápisník zobrazený jako webová stránka"></a><figcaption>Sdílený zápisník s názvem, autorem a klíčovými slovy.</figcaption></figure>
+</div>
+</div></section>
+
+<section id="verze"><div class="w">
+<h2>Verze a místo na disku</h2>
+<p class="lead">Pojistka před větší změnou a přehled o tom, co se ve vašich souborech nahromadilo.</p>
+<div class="two">
+<div><h3>Verze zápisníku</h3><p>Uložte si stav s krátkým popisem, porovnejte ho s aktuálním a podle potřeby obnovte. Před obnovením se současný stav uloží sám. U každého zápisníku se drží nejvýš deset verzí.</p>
+<figure><a href="/images/rozsireni/verze.webp"><img loading="lazy" src="/images/rozsireni/verze.webp" alt="Panel se dvěma uloženými verzemi zápisníku"></a></figure></div>
+<div><h3>Co zabírá místo</h3><p>Největší soubory a složky v domovském adresáři. Nepotřebné rovnou smažete a jedním tlačítkem vyčistíte mezipaměť programů.</p>
+<figure><a href="/images/rozsireni/misto.webp"><img loading="lazy" src="/images/rozsireni/misto.webp" alt="Přehled velikosti souborů s tlačítky Ukázat a Smazat"></a></figure></div>
+</div>
+</div></section>
+
+<section id="server"><div class="w">
+<h2>Správa serveru</h2>
+<p class="lead">Druhá část vývoje není v menu vidět. Doplňuje The Littlest JupyterHub o to, co potřebuje server pro celé ročníky studentů.</p>
+<div class="grid">
+<div class="f"><h3>Registrace</h3><p>Ověření e-mailem, předem schválené adresy, povolené domény a samoobslužná obnova zapomenutého hesla.</p></div>
+<div class="f"><h3>Limity</h3><p>Paměť a procesor zvlášť pro studenty a pro vědce, automatické vypínání nečinných kernelů a serverů.</p></div>
+<div class="f"><h3>Zátěž serveru</h3><p>Aktuální stav a grafy až za 92 dní, celkem i po uživatelích. Správci dostanou při potížích e-mail.</p></div>
+<div class="f"><h3>Varování v JupyterLabu</h3><p>Kdo se blíží limitu paměti, uvidí pruh s radou a odkazem na běžící kernely dřív, než výpočet spadne.</p></div>
+<div class="f"><h3>Oznámení všem</h3><p>Správce napíše zprávu, zvolí důležitost a platnost. Do minuty ji uvidí všichni přihlášení.</p></div>
+<div class="f"><h3>Prohlížeč souborů</h3><p>Pomoc uživatelům bez zásahu do jejich práce: správce soubory vidí, ale nemůže je měnit ani spouštět.</p></div>
+<div class="f"><h3>Export do PDF</h3><p>Přes LaTeX ve vzhledu článku, nebo přes prohlížeč přesně tak, jak zápisník vypadá na obrazovce.</p></div>
+<div class="f"><h3>Odhlášení</h3><p>Viditelné tlačítko v horní liště uloží otevřené soubory, zastaví výpočty a uvolní paměť serveru.</p></div>
+<div class="f"><h3>Zálohy</h3><p>Přírůstkové zálohy nastavení, tříd a archivu odevzdaných prací, posledních třicet.</p></div>
+</div>
+</div></section>
+
+<section id="menu"><div class="w">
+<h2>Celé menu</h2>
+<p class="lead">Všechny položky na jednom místě. Nejčastější jsou i pod pravým tlačítkem myši v zápisníku.</p>
+<div class="menu">
+<figure><a href="/images/rozsireni/menu.webp"><img loading="lazy" src="/images/rozsireni/menu.webp" alt="Rozbalené menu MENDELU"></a><figcaption>Menu studenta. Učitelé v něm mají navíc hodnocení a správu tříd.</figcaption></figure>
+<table>
+<tr><th scope="row">Recenze notebooku…</th><td>recenze od AI podle zvolených pravidel</td></tr>
+<tr><th scope="row">Klíč Gemini…</th><td>získat, ověřit a uložit klíč pro AI</td></tr>
+<tr><th scope="row">Vložit tabulku…</th><td>z Excelu do buňky s kódem</td></tr>
+<tr><th scope="row">Přehled proměnných</th><td>názvy, typy, rozměry a paměť</td></tr>
+<tr><th scope="row">Vlastnosti notebooku…</th><td>název, autoři a klíčová slova</td></tr>
+<tr><th scope="row">Sdílet…, Zrušit sdílení</th><td>stránka s odkazem a QR kódem</td></tr>
+<tr><th scope="row">Moje sdílené notebooky</th><td>přehled a správa vlastních odkazů</td></tr>
+<tr><th scope="row">Zveřejněné notebooky</th><td>veřejný seznam na serveru</td></tr>
+<tr><th scope="row">Verzovat tento zápisník</th><td>zapne ukládání verzí</td></tr>
+<tr><th scope="row">Uložit verzi…, Verze zápisníku…</th><td>uložit, porovnat, obnovit</td></tr>
+<tr><th scope="row">Zveřejnit jako gist…, GitHub token…</th><td>sdílení přes GitHub</td></tr>
+<tr><th scope="row">Odevzdat…, Odevzdání</th><td>odevzdání úkolu, stav, verze a komentáře</td></tr>
+<tr><th scope="row">Správa tříd</th><td>úkoly, studenti a pravidla recenze (učitelé)</td></tr>
+<tr><th scope="row">Vložit komentář, Vrátit…, Uznat…</th><td>hodnocení odevzdané práce (učitelé)</td></tr>
+<tr><th scope="row">Nápověda, Pravidla pro práci</th><td>návody v panelu vedle zápisníku, pravidla v nové záložce</td></tr>
+<tr><th scope="row">Co zabírá místo</th><td>velké soubory a mezipaměť</td></tr>
+<tr><th scope="row">Odhlásit se</th><td>uložit, zastavit výpočty a odejít</td></tr>
+</table>
+</div>
+</div></section>
+
+<section id="videa"><div class="w">
+<h2>Videa</h2>
+<p class="lead">Krátké ukázky práce na serveru, na YouTube.</p>
+<ul class="videa">
+<li><a href="https://youtu.be/hlnTEanA5ro"><img loading="lazy" src="https://i.ytimg.com/vi/hlnTEanA5ro/hqdefault.jpg" alt="">Práce v Jupyteru</a></li>
+<li><a href="https://youtu.be/6B6TAgC7q0Y"><img loading="lazy" src="https://i.ytimg.com/vi/6B6TAgC7q0Y/hqdefault.jpg" alt="">Ovládání zápisníku</a></li>
+<li><a href="https://youtu.be/4JV8jkmK5J0"><img loading="lazy" src="https://i.ytimg.com/vi/4JV8jkmK5J0/hqdefault.jpg" alt="">AI asistent</a></li>
+<li><a href="https://youtu.be/bLLGa6TPAFc"><img loading="lazy" src="https://i.ytimg.com/vi/bLLGa6TPAFc/hqdefault.jpg" alt="">Odevzdávání domácích úloh</a></li>
+<li><a href="https://youtu.be/kNmIec20rdk"><img loading="lazy" src="https://i.ytimg.com/vi/kNmIec20rdk/hqdefault.jpg" alt="">Základní statistika v R</a></li>
+<li><a href="https://youtu.be/9GtwAqwkQFY"><img loading="lazy" src="https://i.ytimg.com/vi/9GtwAqwkQFY/hqdefault.jpg" alt="">Chatbook v R</a></li>
+</ul>
+</div></section>
+</main>
+
+<footer><div class="w">
+<p>Podrobné návody: <a href="/tljh-napoveda">server jupyter.mendelu.cz</a>, <a href="/jupyterlab-zapisnik">ovládání zápisníku</a>, <a href="/jupyterlab-odevzdavani">odevzdávání</a>, <a href="/tljh-ai">AI asistent</a>, <a href="/tljh-pamet">paměť na serveru</a>.</p>
+<p>Popisuje rozšíření ve verzi 0.32.1 (prosinec 2026). <a href="/">Robert Mařík</a>, Mendelova univerzita v Brně.</p>
+</div></footer>
+</body>
+</html>
