@@ -79,6 +79,12 @@ reached a rate limit*) a Google vás vyzve k nastavení placení. Pokud soukrom�
 
 ### 1. Získání API klíče v Google AI Studiu {#klic}
 
+Celý postup od vytvoření klíče po první dotaz ukazuje dvouminutové video:
+
+<iframe style="width:100%; aspect-ratio:16/9" src="https://www.youtube-nocookie.com/embed/bo04HlKJHVo" title="Vložení klíče Gemini" frameborder="0" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+
+Video na YouTube: <https://youtu.be/bo04HlKJHVo>
+
 1. Otevřete stránku s klíči <https://aistudio.google.com/api-keys> a přihlaste
    se svým soukromým účtem Google. Vede na ni i odkaz v dialogu *MENDELU → Klíč
    Gemini…*

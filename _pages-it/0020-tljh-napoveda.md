@@ -40,6 +40,14 @@ Klávesové zkratky a tahák jsou na stránce [Ovládání zápisníku v Jupyter
 Video na YouTube: <https://youtu.be/4JV8jkmK5J0>.
 Jak si AI asistenta zprovoznit, je v [podrobném návodu](../tljh-ai).
 
+## Klíč Gemini pro AI asistenta
+
+<iframe style="width:100%; aspect-ratio:16/9" src="https://www.youtube-nocookie.com/embed/bo04HlKJHVo" title="Vložení klíče Gemini" frameborder="0" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+
+Video na YouTube: <https://youtu.be/bo04HlKJHVo>.
+Kde klíč vytvořit, jak ho vložit přes MENDELU → Klíč Gemini… a první dotaz na AI.
+Postup se snímky je v [návodu k AI asistentovi](../tljh-ai#klic).
+
 ## Základní statistika v R
 
 <iframe style="width:100%; aspect-ratio:16/9" src="https://www.youtube-nocookie.com/embed/kNmIec20rdk" title="Základní statistika v R" frameborder="0" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
