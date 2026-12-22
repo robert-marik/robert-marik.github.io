@@ -104,7 +104,7 @@ services:
     working_dir: /workspace
     command: sleep infinity           # kontejner běží a příkazy se do něj posílají
     # ports:
-    #   - "8888:8888"                 # odkomentujte pro Jupyter
+    #   - "127.0.0.1:8888:8888"       # odkomentujte pro Jupyter
 ```
 
 ### .env
@@ -199,12 +199,13 @@ pomocí namespaces a cgroups.
   porty v compose a kontejner znovu vytvořte (`docker compose up -d --build`).
   Pak spusťte
   `docker compose exec app jupyter lab --ip=0.0.0.0 --no-browser`
-  a otevřete odkaz s tokenem z výpisu.
+  a otevřete odkaz s tokenem z výpisu. Díky adrese `127.0.0.1` v portech
+  je Jupyter dostupný jen z vašeho počítače, ne z celé sítě.
 - **Cesty v kódu:** používejte `/data/...`, případně cestu předávejte
   argumentem nebo proměnnou prostředí. Kde data fyzicky leží, se pak
   mění jen v `DATA_DIR` v `.env`.
 - **Úklid:** staré image a mezivrstvy z buildů odstraníte příkazem
-  `docker image prune`.
+  `docker image prune`, build cache příkazem `docker builder prune`.
 
 ## Další zdroje
 

@@ -93,6 +93,15 @@ findtime = 1d
 maxretry = 3
 ```
 
+fail2ban si historii banů pamatuje jen jeden den (`dbpurgeage = 1d`). Pro
+jail `recidive` a prodlužování banů ji prodlužte v souboru
+`/etc/fail2ban/fail2ban.local`:
+
+```ini
+[DEFAULT]
+dbpurgeage = 8d
+```
+
 Po úpravě:
 
 ```bash
@@ -130,7 +139,8 @@ sudo journalctl -u fail2ban -n 50       # poslední záznamy služby
 sudo tail -f /var/log/fail2ban.log      # živý log
 ```
 
-Ověření, že ban opravdu blokuje na firewallu:
+Ověření, že ban opravdu blokuje na firewallu (Ubuntu 24.04 používá
+ve výchozím stavu nftables, starší verze iptables):
 
 ```bash
 sudo iptables -L -n | grep -A5 f2b       # iptables
@@ -149,17 +159,17 @@ sudo fail2ban-client get sshd banip
 # Všechny aktuální bany napříč jaily
 sudo fail2ban-client banned
 
-# Historie banů z logu
-sudo grep " Ban " /var/log/fail2ban.log
+# Historie banů z logu ("] Ban" vynechá řádky "Restore Ban" po restartu služby)
+sudo grep "\] Ban " /var/log/fail2ban.log
 
 # Počet banů za dnešek
-sudo grep "$(date +%Y-%m-%d)" /var/log/fail2ban.log | grep -c " Ban "
+sudo grep "$(date +%Y-%m-%d)" /var/log/fail2ban.log | grep -c "\] Ban "
 
 # Top 10 nejčastěji banovaných IP
-sudo grep " Ban " /var/log/fail2ban.log | awk '{print $NF}' | sort | uniq -c | sort -rn | head -n 10
+sudo grep "\] Ban " /var/log/fail2ban.log | awk '{print $NF}' | sort | uniq -c | sort -rn | head -n 10
 
 # Včetně rotovaných (i zkomprimovaných) logů
-sudo zgrep -h " Ban " /var/log/fail2ban.log*
+sudo zgrep -h "\] Ban " /var/log/fail2ban.log*
 ```
 
 Ukázka výstupu `status sshd`:
@@ -229,6 +239,6 @@ sudo fail2ban-regex systemd-journal /etc/fail2ban/filter.d/sshd.conf
 
 * Projekt a dokumentace: <https://github.com/fail2ban/fail2ban>
 * Manuálové stránky: `man jail.conf`, `man fail2ban-client`, `man fail2ban-regex`
-* Související návod: [SSH – správa klíčů a připojení](/navody/ssh)
+* Související návod: [SSH](/navody/ssh)
 
 > **⚠️ Poznámka:** Tento návod vygenerovala umělá inteligence, zcela nebo s mým menším přispěním. Příkazy a postupy byly následně zkontrolovány a ověřeny.

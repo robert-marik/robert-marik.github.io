@@ -16,17 +16,19 @@ jako referenční přehled příkazů s vysvětlením.
   lokálního repozitáře se serverem, historie po merge a vracení změn.
 * [SSH](/navody/ssh) – generování klíčů,
   konfigurace klienta, `ssh-agent`, zabezpečení serveru, omezení klíčů
-  v `authorized_keys` a řešení častých chyb.
+  v `authorized_keys`, přenos souborů, tunely a řešení častých chyb.
 * [fail2ban](/navody/fail2ban) – instalace, konfigurace jailů,
   kontrola funkčnosti, přehled zabanovaných adres a ladění filtrů.
 * [uv](/navody/uv) – verze Pythonu,
   projekty, závislosti, lock soubor, skripty, nástroje, publikace balíčků,
   Docker a CI.
-* [Docker](/navody/docker) – instalace, skupina `docker`, Docker Compose
-  a uvolňování místa na disku.
+* [Docker](/navody/docker) – instalace, skupina `docker`, základní
+  příkazy, Docker Compose a uvolňování místa na disku.
 * [Python v Dockeru](/navody/docker-micromamba) – vývojové
   prostředí v kontejneru s kódem a daty na lokálním disku, napojení
   editoru a výkon na Linuxu.
+* [Borg](/navody/borg) – zálohování s deduplikací: repozitář s heslem
+  i bez hesla, obnova dat, záloha na server, promazávání a automatizace.
 
 ## Poznámka ke vzniku
 

@@ -9,8 +9,8 @@ permalink: navody/docker
 > **⚠️ Upozornění:** Tento dokument byl vygenerován umělou inteligencí a může obsahovat chyby. Použití uvedených příkazů je na vlastní nebezpečí.
 {: .block-danger }
 
-Přehled instalace Dockeru, nastavení práv uživatele, práce s Docker
-Compose a hlavně uvolňování místa na disku, které Docker rád zabírá.
+Přehled instalace Dockeru, nastavení práv uživatele, základní práce
+s kontejnery a Docker Compose a hlavně uvolňování místa na disku, které Docker rád zabírá.
 Příkazy počítají s Ubuntu 22.04 / 24.04 a spouštěním přes `sudo`.
 
 ## 1. Instalace
@@ -104,7 +104,28 @@ Pokud se po přidání objeví chyba
 přihlášen. Jestliže dříve spouštěl docker přes `sudo`, může mít
 `~/.docker` vlastněný rootem: `sudo chown -R $USER:$USER ~/.docker`.
 
-## 3. Docker Compose
+## 3. Základní práce s kontejnerem
+
+```bash
+docker run --rm -it ubuntu bash      # interaktivně, po ukončení kontejner smazat
+docker run -d --name web -p 127.0.0.1:8080:80 nginx   # na pozadí, port 80 jako lokální 8080
+docker run --rm -v "$PWD":/data ubuntu ls /data       # připojit aktuální adresář
+docker ps                            # běžící kontejnery
+docker logs -f web                   # průběžně sledovat log
+docker exec -it web bash             # shell v běžícím kontejneru
+docker cp web:/etc/nginx/nginx.conf .   # zkopírovat soubor z kontejneru
+docker stats                         # vytížení CPU a paměti
+docker stop web                      # zastavit
+docker rm web                        # smazat zastavený kontejner
+docker build -t muj-image .          # vytvořit image z Dockerfile
+```
+
+> **Pozor:** Zápis `-p 8080:80` (a stejně `ports` v Compose) otevře port
+> na všech síťových rozhraních a **obejde pravidla UFW**. Pokud má být
+> služba dostupná jen z daného počítače, uveďte adresu:
+> `-p 127.0.0.1:8080:80`.
+
+## 4. Docker Compose
 
 Příkazy se spouštějí v adresáři, kde je `docker-compose.yml`
 (nebo `compose.yaml`). Používá se plugin `docker compose` (s mezerou),
@@ -176,17 +197,18 @@ services:
 `unless-stopped` znamená: spouštět vždy, kromě případu, kdy byl kontejner
 ručně zastaven (`docker compose stop`).
 
-## 4. Uvolnění místa na disku
+## 5. Uvolnění místa na disku
 
 Docker ukládá data do `/var/lib/docker` a postupně se tam hromadí
-staré image, zastavené kontejnery, volumes, build cache a logy.
+staré image, zastavené kontejnery, volumes, build cache a logy. Nové
+instalace od verze 29 ukládají image do `/var/lib/containerd`.
 
 ### Kolik místa co zabírá
 
 ```bash
 docker system df       # souhrn: images, containers, volumes, build cache
 docker system df -v    # podrobně po jednotlivých položkách
-sudo du -sh /var/lib/docker
+sudo du -sh /var/lib/docker /var/lib/containerd
 ```
 
 Sloupec `RECLAIMABLE` ukazuje, kolik lze uvolnit.
@@ -200,7 +222,7 @@ uvolnily.
 ```bash
 docker ps -a                       # všechny kontejnery včetně zastavených
 docker container prune             # smaže všechny zastavené kontejnery
-docker container prune --filter "until=24h"   # jen zastavené déle než 24 h
+docker container prune --filter "until=24h"   # jen vytvořené před více než 24 h
 docker rm nazev_nebo_id            # konkrétní zastavený kontejner
 docker rm -f nazev_nebo_id         # i běžící (zastaví a smaže)
 docker rm -f $(docker ps -aq)      # VŠECHNY kontejnery, i běžící
@@ -350,8 +372,22 @@ sudo systemctl start docker
 
 Pokud místo dochází trvale, lze data přesunout na větší disk. Do
 `/etc/docker/daemon.json` přidejte `"data-root": "/mnt/velky-disk/docker"`,
-zastavte docker, zkopírujte data (`sudo rsync -aP /var/lib/docker/
-/mnt/velky-disk/docker/`) a spusťte docker znovu.
+a pak:
+
+```bash
+sudo systemctl stop docker docker.socket
+sudo rsync -aHAX --info=progress2 /var/lib/docker/ /mnt/velky-disk/docker/
+sudo systemctl start docker
+docker info | grep "Docker Root Dir"      # kontrola nového umístění
+```
+
+Přepínače `-HAX` zachovají hardlinky, ACL a rozšířené atributy, které
+vrstvy image potřebují. Původní adresář smažte, až ověříte, že vše
+funguje.
+
+> **Pozor:** Pokud Docker ukládá image do `/var/lib/containerd` (viz
+> výše), volba `data-root` je nepřesune. Umístění containerd se mění
+> volbou `root` v `/etc/containerd/config.toml`.
 
 ### Automatické čištění
 
@@ -374,7 +410,8 @@ Týdenní úklid nepoužívaných objektů starších 7 dní přes cron
 | nepoužívané sítě | `docker network prune` |
 | build cache | `docker builder prune -a` |
 | vše nepoužívané kromě volumes | `docker system prune -a` |
-| vše nepoužívané včetně volumes | `docker system prune -a --volumes` |
+| totéž + nepoužívané anonymní volumes | `docker system prune -a --volumes` |
+| totéž + všechny nepoužívané volumes | navíc `docker volume prune -a` |
 | jeden compose projekt | `docker compose down --rmi all -v` |
 | logy kontejnerů | `truncate -s 0` + `log-opts` v `daemon.json` |
 | úplně všechno | smazat `/var/lib/docker` a `/var/lib/containerd` |
