@@ -29,6 +29,8 @@ jako referenční přehled příkazů s vysvětlením.
   editoru a výkon na Linuxu.
 * [Borg](/navody/borg) – zálohování s deduplikací: repozitář s heslem
   i bez hesla, obnova dat, záloha na server, promazávání a automatizace.
+* [Restic](/navody/restic) – šifrované zálohování na disk, server i do
+  cloudu: snapshoty, obnova dat, promazávání a automatizace.
 
 ## Poznámka ke vzniku
 
